@@ -178,7 +178,7 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
 \end{table}
 
  
-\subsection{ bit-transmission cost between layers Evaluation}
+\subsection{\added{Evaluation of Bit-Transmission Cost Between Layers}\deleted{ bit-transmission cost between layers Evaluation}}
  In traditional schemes, the  bit-transmission cost between layers depends on the data type: if the FP32 format is adopted, 32-bit data needs to be transmitted for each multiplication calculation; if the FP16 or BF16 format is adopted, 16-bit data needs to be transmitted for each multiplication calculation.
  The proposed  bit-transmission cost between layers consists of three parts: 1 bit sign information, 5 bit threshold information, $(D-1)$ bit spike information transmitted in the first cycle (the first bit defaults to 1 and can be omitted), and $(D-1+3)$ bit spike information transmitted in subsequent cycles (where the additional 3 bits are used to represent the threshold offset $\mathrm{Tr}_t$, with an upper limit of 8 bits: 000 for 1 and 111 for 8, and offsets exceeding 8 bits are directly ignored). The detailed transmission volume in different configurations is summarized in Table~\ref{tab:data_transmission}.
 

@@ -4,12 +4,12 @@ In this section, we propose the \textbf{P}otential-\textbf{R}esidual \textbf{I}n
 
 At the encoding level, PRIME introduces Integration Coding together with its companion Residual Membrane Potential Amplification (RMPA) mechanism, which progressively doubles the residual membrane potential so that MTNs deterministically recover previously unencoded information, achieving rapid convergence toward the corresponding ANN activation values.
 
-At the inference level, PRIME co-designs spike generation and multiplication around the bit-level structure of FP16 operands: Direct FP16 Binary Parsing maps the sign, exponent, and mantissa fields directly to thresholds and spikes via a leading-one detector, while spike-driven multiplication reduces the mantissa product to trace-aligned shift-add operations, eliminating the usage of multipliers.
+At the inference level, PRIME co-designs spike generation and multiplication around the bit-level structure of FP16 operands: \deleted{Direct FP16 Binary Parsing maps the sign, exponent, and mantissa fields directly to thresholds and spikes via a leading-one detector, while spike-driven multiplication reduces the mantissa product to trace-aligned shift-add operations, eliminating the usage of multipliers.}\added{this eliminates the usage of multipliers, and the detailed design (Direct FP16 Binary Parsing and Spike-driven Multiplication) is given in Appendix~\ref{sec:hw_details}.}
 
 \subsection{Preliminary}
 \label{sec:pre}
 
-Following the successful practice of many prior works~\cite{you2024spikezip,wang2022signed,huang2025differential,huang2024towards}, in this paper, we adopt ternary-spike-based MTNs with outputs in $\{-1, 0, +1\}$ as the core computational unit of the SNN. Throughout this paper, we use the following notation: $t \in \{1, \ldots, T\}$ denotes the timestep index, where $T$ is the total number of timesteps; $i$ indexes the threshold within an MTN and also the amplification loop in RMPA; and $D$ denotes the intra-timestep spike dimension, i.e., the number of consecutive mantissa bits read per timestep.
+Following the successful practice of many prior works~\cite{you2024spikezip,wang2022signed,huang2025differential,huang2024towards}, in this paper, we adopt ternary-spike-based MTNs with outputs in $\{-1, 0, +1\}$ as the core computational unit of the SNN. Throughout this paper, we use the following notation: $t \in \{1, \ldots, T\}$ denotes the timestep index, where $T$ is the total number of timesteps; $i$ indexes the threshold within an MTN and also the amplification loop \added{(and thus the emitted spike order)} in RMPA\deleted{; and $D$ denotes the intra-timestep spike dimension, i.e., the number of consecutive mantissa bits read per timestep}.
 Each MTN in layer $\ell$ is characterized by a base threshold $\theta^\ell$ and $2n$ thresholds, comprising $n$ positive and $n$ negative ones. The $i$-th threshold in layer $\ell$, denoted $\lambda_i^\ell$, is defined as $\lambda_i^\ell = \theta^\ell / 2^{i-1}$ for the positive branch ($i = 1, \ldots, n$) and $\lambda_{n+i}^\ell = -\theta^\ell / 2^{i-1}$ for the negative branch ($i = 1, \ldots, n$), forming a symmetric set of geometrically decaying values around zero.
 
 Most ANN-to-SNN  methods are built upon rate coding~\cite{you2024spikezip,wang2022signed,wang2026training}. The neuronal dynamics of rate-coding-based MTNs can be described as the following equations: 
@@ -86,7 +86,7 @@ threshold that triggers spike emission, aligned with the binary structure of flo
 \deleted{\quad\mathbf{V}^\ell = \mathbf{m}^\ell - \frac{\mathbf{S}_i^\ell \theta^\ell}{2^{i-1}},}
 \end{equation}
 where $i$ indicates the loop index of RMPA.
-In each subsequent iteration, $\mathbf{m}^\ell$ is set to the post-reset membrane potential $\mathbf{V}^\ell$.
+In each subsequent iteration, $\mathbf{m}^\ell$ is set to the \deleted{post-reset membrane potential}\added{amplified residual} $\mathbf{V}^\ell$.
 
 The RMPA-based MTN iteratively generates sub-threshold spikes from the residual membrane potential, progressively reducing the quantization error. Each spike generation requires only a bit-shift and a single comparison against the base threshold $\theta ^\ell$, eliminating storing a large number of thresholds. Formally, the firing rule is defined as Eq.~\eqref{eqa:spike}:
 \begin{equation}
@@ -101,7 +101,7 @@ The RMPA-based MTN iteratively generates sub-threshold spikes from the residual 
 \begin{equation}
 \added{
 \label{eqa:spike}
-\mathbf{S}_i^\ell = \mathrm{MTH}_{\theta,n}(\mathbf{m_{i-1}}^\ell, i) = 
+\mathbf{S}_i^\ell = \mathrm{MTH}_{\theta,n}(\mathbf{m}_{i-1}^\ell, i) = 
 \begin{cases}
 1, & \text{if } \mathbf{m_{i-1}}^\ell - {\theta ^\ell} \ge 0\, \\
 0, & \text{otherwise}
@@ -109,7 +109,7 @@ The RMPA-based MTN iteratively generates sub-threshold spikes from the residual 
 \end{equation}
 \added{That is, the residual membrane potential is doubled at each amplification loop, and a spike is fired when the amplified membrane potential reaches the base threshold $\theta^\ell$; the actual amplitude of the emitted spike is $\theta^\ell / 2^{i-1}$.}
 
-\added{To enable efficient implementation on mainstream binary hardware, we additionally introduce the concept of $D$. $D$ denotes the intra-timestep spike dimension, i.e., the number of consecutive mantissa bits read per timestep, and the above firing rule corresponds to the basic case of $D = 1$. When $D > 1$, the encoding can also be realized in the form of spike emission: the residual membrane potential is amplified by $2^{D}$ at once,}
+\added{To enable efficient implementation on mainstream binary hardware, we additionally introduce the concept of $D$. $D$ denotes the intra-timestep spike dimension, i.e., the number of consecutive mantissa bits read per timestep\added{, or equivalently the number of concurrent intra-timestep spikes}, and the above firing rule corresponds to the basic case of $D = 1$. When $D > 1$, the encoding can also be realized in the form of spike emission: the residual membrane potential is amplified by $2^{D}$ at once,}
 \begin{equation}
 \added{\quad\mathbf{V}^\ell = 2^D \cdot \mathbf{m}_{rest}^\ell,}
 \end{equation}
@@ -117,7 +117,7 @@ The RMPA-based MTN iteratively generates sub-threshold spikes from the residual 
 \begin{equation}
 \added{\quad S = {\max\{s \in \{0, 1, \ldots, 2^D - 1\} \mid \mathbf{V}^\ell \ge s\,\theta\}}_2,}
 \end{equation}
-\added{representing 0 to $2^D - 1$ times the corresponding threshold. Between two timesteps, the membrane potential is further amplified by $2^{n}$ until $\mathbf{V}^\ell > \theta$, which describes the transition between successive timesteps. The setting of $D > 1$ is mainly designed to adapt to the current mainstream binary hardware forms, while it can also be applied on future neuromorphic chips.}
+\added{representing 0 to $2^D - 1$ times the corresponding threshold. Between two timesteps, the membrane potential keeps being amplified until $\mathbf{V}^\ell > \theta$, which describes the transition between successive timesteps. The setting of $D > 1$ is mainly designed to adapt to the current mainstream binary hardware forms.}
 
 A soft reset is then applied as defined in Eq.~\eqref{eqa:reset}. Once the membrane potential reaches zero or the prescribed number of iterations is exhausted, the neuron decodes the emitted spike sequence to produce the total output signal of layer $\ell$:
 \begin{equation}
@@ -128,7 +128,7 @@ A soft reset is then applied as defined in Eq.~\eqref{eqa:reset}. Once the membr
 \added{To further illustrate the dynamics of RMPA, a concrete example is provided here.} \movednote{(The example is moved from Appendix B of the previous version to the main text.)}
 \moved{Consider an input $\mathbf{I}^\ell = 1.4$. According to Eq.~\eqref{eqa:thres}, the threshold $\theta^\ell$ is set to $1$ ($2^{p}$, $p=0$). After a spike of $\theta^\ell=1$ is emitted, it leaves $\mathbf{m}^\ell=1.4-1$ as $0.4$ and the index $i$ of RMPA loop as $1$. In the second iteration, $\mathbf{m}^\ell$ is doubled to $0.8$ and $i$ advances to $2$; since $\mathbf{m}^\ell = 0.8 < \theta^\ell=1$, no spike is emitted. In the third iteration, $\mathbf{m}^\ell$ is doubled to $1.6$ and $i$ advances to $3$; since $\mathbf{m}^\ell = 1.6 > \theta^\ell=1$, a spike of $\theta^\ell / 2^{i-1}= 0.25$ is fired and $\mathbf{m}^\ell$ is reset to $1.6 - 1 = 0.6$. At this point, the total encoded value is $1 + 0.25 = 1.25$, with residual membrane potential $\mathbf{m}^\ell = 0.6$. The remaining encoding error is $1.4 - 1.25$, the same as the result of $\mathbf{m}^\ell / 2^{i-1} = 0.6 / 4$, which decays exponentially with increasing iterations.}
 
-Our proposed neurons offer two key advantages: (i) threshold storage is reduced from $2n$ to $1$, with a corresponding reduction in I/O operations; (ii) unlike rate coding, integration coding-based MTNs actively exploit the residual membrane potential to suppress quantization error, which is the fundamental source of the accuracy gain.
+Our proposed neurons offer two key advantages: (i) threshold storage is reduced from $2n$ to $1$, with a corresponding reduction in I/O operations; (ii) unlike rate coding, integration coding-based MTNs actively exploit the residual membrane potential to suppress quantization error, which is the fundamental source of the accuracy gain.\added{ The multi-threshold nature thus shifts from threshold storage to spike decoding: the emitted spike sequence carries geometrically decaying amplitudes $\theta^\ell/2^{i-1}$, while only a single threshold is stored and compared.}
 
 \deleted{To further illustrate the dynamics of RMPA, a concrete example is provided in Appendix B.}
 
@@ -200,12 +200,12 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 \mathbf{m} = \mathbf{I}.
 \]
 \end{movedblock}
-\moved{In subsequent steps, the residual membrane potential is amplified without further input injection. Let $n_i$ denote the amplification index at which the $i$-th spike is emitted; the corresponding spike amplitude is $\theta / 2^{i-1}$. After $n$ amplification operations, the input is decomposed as:}
+\moved{In subsequent steps, the residual membrane potential is amplified without further input injection. \deleted{Let $n_i$ denote the amplification index at which the $i$-th spike is emitted; the corresponding spike amplitude is} \added{The amplitude of the $i$-th spike is} $\theta / 2^{i-1}$. After \deleted{$n$}\added{$N$} amplification operations, the input is decomposed as:}
 \begin{equation}
 %\begin{movedblock}
 %\[
 \added{
-\mathbf{I} = \sum_{i_{where\, S_i =1}} \frac{\theta}{2^{i-1}} + \frac{\mathbf{m}_{\text{rest}}}{2^{n}},
+\mathbf{I} = \sum_{i:\, S_i =1} \frac{\theta}{2^{i-1}} + \frac{\mathbf{m}_{\text{rest}}}{2^{N}},
 }
 %\]
 %\end{movedblock}
@@ -213,19 +213,28 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 \moved{where the second term represents the residual encoding error. The encoding error is thus:}
 \begin{movedblock}
 \[
-\varepsilon = \frac{\mathbf{m}_{\text{rest}}}{2^{n}}, \quad \mathbf{m}_{\text{rest}} < \theta \implies \varepsilon < \frac{\theta}{2^{n}}.
+\deleted{\varepsilon = \frac{\mathbf{m}_{\text{rest}}}{2^{n}}, \quad \mathbf{m}_{\text{rest}} < \theta \implies \varepsilon < \frac{\theta}{2^{n}}.}
+\]
+\[
+\added{\varepsilon = \frac{\mathbf{m}_{\text{rest}}}{2^{N}}, \quad \mathbf{m}_{\text{rest}} < \theta \implies \varepsilon < \frac{\theta}{2^{N}}.}
 \]
 \end{movedblock}
 \moved{When the carry mechanism is applied, the error is further reduced by half:}
 \begin{movedblock}
 \[
-\varepsilon < \frac{\theta}{2^{n+1}}.
+\deleted{\varepsilon < \frac{\theta}{2^{n+1}}.}
+\]
+\[
+\added{\varepsilon < \frac{\theta}{2^{N+1}}.}
 \]
 \end{movedblock}
-\moved{Here, $n$ denotes the total number of amplification operations. When $T = 1$, we have $n = D$. When $T > 1$, additional amplification operations are required between timesteps to satisfy the condition $\mathbf{m}_{\text{rest}} > \theta$ prior to spike emission, yielding:}
+\moved{Here, \deleted{$n$}\added{$N$} denotes the total number of amplification operations. When $T = 1$, we have \deleted{$n$}\added{$N$} = $D$. When $T > 1$, additional amplification operations are required between timesteps to satisfy the condition $\mathbf{m}_{\text{rest}} > \theta$ prior to spike emission, yielding:}
 \begin{movedblock}
 \[
-n \geq T \cdot D,
+\deleted{n \geq T \cdot D,}
+\]
+\[
+\added{N \geq T \cdot D,}
 \]
 \end{movedblock}
 \moved{and the error is bounded by:}
@@ -235,7 +244,7 @@ n \geq T \cdot D,
 \]
 \end{movedblock}
 
-\added{That is, the first term $\sum_{i_{where\, S_i =1}} \frac{\theta}{2^{i-1}}$ is the value encoded by the emitted spikes, and the second term $\mathbf{m}_{\text{rest}}/2^{n}$ is the residual encoding error, which decays exponentially with the number of amplifications $n$. Compared with the error $< \theta/2T$ of rate coding, the error of the proposed method distributes within $\theta/2^{T \cdot D + 1}$, and thus the error distribution of the proposed encoding is significantly reduced.}
+\added{That is, the first term $\sum_{i:\, S_i =1} \frac{\theta}{2^{i-1}}$ is the value encoded by the emitted spikes, and the second term $\mathbf{m}_{\text{rest}}/2^{N}$ is the residual encoding error, which decays exponentially with the number of amplifications $N$. Compared with the error $< \theta/2T$ of rate coding, the error of the proposed method distributes within $\theta/2^{T \cdot D + 1}$, and thus the error distribution of the proposed encoding is significantly reduced.}
 
 \subsection{Hardware-efficient Inference}
 \label{sec:hw}
@@ -250,9 +259,9 @@ A normalized FP16 floating-point number is represented as:
 \end{equation}
 where $S$ is the 1-bit sign, $E$ is the 5-bit exponent ($0 \leq E \leq 31$), and $M_1 M_2 \cdots M_{10}$ is the 10-bit mantissa with an implicit leading 1.
 
-\added{We now prove that the spike sequence generated by the RMPA loop recovers the binary structure of the FP16 operand directly: the base threshold of Eq.~\eqref{eqa:thres} satisfies $p = E-15$, and the spike of Eq.~\eqref{eqa:spike} satisfies $s_i = M_{i-1}$.}
+\added{We now prove that the spike sequence generated by the RMPA loop recovers the binary structure of the FP16 operand directly: the base threshold of Eq.~\eqref{eqa:thres} satisfies $p = E-15$, and the spike of Eq.~\eqref{eqa:spike} satisfies $S_i = M_{i-1}$.}
 \begin{proof}
 \added{First, by Eq.~\eqref{eqa:thres}, the base threshold is $\theta^\ell = 2^p$ with $p = \max\{p \mid 2^p \leq \mathbf{m}^\ell,\ p \in \mathbb{Z}\}$. The membrane potential is initialized with the magnitude of the FP16 operand of Eq.~\eqref{eqa:fp16}, $\mathbf{m}^\ell = 2^{E-15}\left(1 + \sum_{j=1}^{10} M_j 2^{-j}\right)$, and the mantissa part satisfies $1 \leq 1 + \sum_{j=1}^{10} M_j 2^{-j} < 2$, so $2^{E-15} \leq \mathbf{m}^\ell < 2^{E-14}$, which yields $p = E-15$.}
-\added{Second, we prove $s_i = M_{i-1}$ for the spike sequence of Eq.~\eqref{eqa:spike}. For $i = 1$, since $\mathbf{m}^\ell \geq \theta^\ell$, the implicit leading $1$ of the FP16 representation is emitted as the first spike, $s_1 = 1$. After the soft reset and the doubling of RMPA, the amplified residual becomes $\mathbf{V}^\ell = 2^{E-15}\left(M_1 + \sum_{j=2}^{10} M_j 2^{-(j-1)}\right)$, so for $i = 2$ the spike fires if and only if $M_1 = 1$, yielding $s_2 = M_1$. Ignoring the analogous computations for the remaining $i$, we obtain $s_i = M_{i-1}$ in general.}
+\added{Second, we prove $S_i = M_{i-1}$ for the spike sequence of Eq.~\eqref{eqa:spike}. For $i = 1$, since $\mathbf{m}^\ell \geq \theta^\ell$, the implicit leading $1$ of the FP16 representation is emitted as the first spike, $S_1 = 1$. After the soft reset and the doubling of RMPA, the amplified residual becomes $\mathbf{V}^\ell = 2^{E-15}\left(M_1 + \sum_{j=2}^{10} M_j 2^{-(j-1)}\right)$, so for $i = 2$ the spike fires if and only if $M_1 = 1$, yielding $S_2 = M_1$. Ignoring the analogous computations for the remaining $i$, we obtain $S_i = M_{i-1}$ in general.}
 \end{proof}
 \added{Therefore, PRIME can be applied on neuromorphic chips and can also be efficiently implemented on current mainstream binary hardware. At $T = 2$ and $D = 3$, compared with the ANN, the proposed implementation incurs only 40.6\% of the FP32 bit-transmission cost (81.3\% of FP16) and 10.5\% of the FP32 multiplication energy consumption (35.5\% of FP16). The concrete implementation and detailed analysis are given in Appendix~\ref{sec:hw_details} and Appendix~\ref{sec:energy}.}

@@ -84,6 +84,14 @@ pdflatex *_main.tex
 - 删除两个只剩移位说明的空附录节：*Proof of Proposition*、*RMPA Example*（不再占用目录/书签与章节号；后续附录自动重编号，正文均用 `\ref`）。
 - 顺带修正：正文移位说明与 \deleted 句中原先用 `\ref{sec:error}` / `\ref{sec:rmpa_example}` 指向这些空壳，渲染出的字母（B/C）与上一版（ICLR）实际位置（A/B）不符；现改为上一版的真实编号（Proof = Appendix A，RMPA Example = Appendix B）。
 
+### 9. 全文协调性修改（2026-12-01，审查后统一调整，全部带标注）
+- **硬件叙事降权**（编码为主、硬件为自然红利）：摘要总起句改为双视角、b) 点减重并改"eliminating multi-threshold comparisons"（消除"消除膜电位-阈值比较"的过度声明）；引言"共同根源"句改为"残差膜电位从未被主动利用"、硬件洞察压缩、推理层描述与贡献 2/4 细节收敛并指向附录；方法章开篇的 LOD/shift-add 详述压缩为附录指引；3.2 末尾与 3.4 结论重复的"神经拟态+二进制"句删除；结论末句改"residual-driven encoding principle"（去掉旧标题回声）。
+- **逻辑衔接**：相关工作 "In contrast, PRIME belongs to..." 改 "As a training-free method"；"all existing methods" 改 "most ... or"（消除与 DCGS 的矛盾）；3.2 新增多阈值含义澄清句（multi-threshold 指解码端加权脉冲，存储/比较端单阈值）；能耗数字明确为附录解析估计（非实验测量）。
+- **记号清理**：D 单一定义（3.1 删除前向定义，3.2 合并"并发脉冲数"定义）；放大次数 n → N（与阈值数 n 脱钩），删除悬空的 n_i，3.2 的 "amplified by 2^n" 改为 keeps being amplified；证明中的 s_i → S_i（对齐式 (8)）；式 (8) 排版 \mathbf{m}_{i-1}^\ell 修正；V 的措辞改"amplified residual"。
+- **口径与表述**："near-lossless at T ≤ 2" 改 "T = 2"（引言 2 处 + 结论）；贡献 4 比例句统一为摘要措辞并标明解析估计；表 1 "Bits" 列定义改为含符号/指数/脉冲/trace 位；表 2 注明 "\_n" = normalized accuracy；4.1 加"各方法相对自身 ANN 基线"说明并去掉 DCGS 引用外层括号；4.2 语法修正（are performed）；3.3 求和下标改 i: S_i = 1；附录小节标题改为 Evaluation of Bit-Transmission Cost Between Layers。
+- 标注约定：黑字（与上一版一致）的改动 = \deleted 红删除线 + \added 蓝新增；已属 \added 的蓝字段落内部微调直接改写（保持蓝色）；\moved 橙色移位内容内的改动用行内红删蓝增（如 n → N）。
+- 已知小问题：\sout 内不能嵌 \cite（uLEM 限制），DCGS 引用处只标记括号；\deleted 内的文字在 PDF 中仍可见（红删除线），属修订标注预期效果。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：

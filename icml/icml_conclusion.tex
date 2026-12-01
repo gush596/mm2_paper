@@ -2,10 +2,10 @@
 
 In this paper, we propose PRIME, a unified \textbf{training-free} ANN-to-SNN conversion framework that tackles both information redundancy in time-step extension and computational redundancy in auxiliary neuronal dynamics.
 
-At the encoding level, the proposed MTNs with RMPA tighten the error bound from $\theta/2T$ of rate coding to $\theta/2^{T \cdot D+1}$, enabling near-lossless conversion with $T \leq 2$; 
+At the encoding level, the proposed MTNs with RMPA tighten the error bound from $\theta/2T$ of rate coding to $\theta/2^{T \cdot D+1}$, enabling near-lossless conversion with \deleted{$T \leq 2$}\added{$T = 2$}; 
 at the inference level, thresholds and values are read directly from FP binary representation, eliminating membrane potential accumulation and multi-threshold comparison.
 
-These results establish a hardware-aligned design principle for efficient ANN-to-SNN conversion.
+\added{Extensive experiments on representative CV and NLP benchmarks demonstrate near-lossless conversion at $T = 2$, and the analytical estimates in Appendix~\ref{sec:energy} show that the induced hardware implementation incurs only 40.6\% of the FP32 bit-transmission cost (81.3\% of FP16) and 10.5\% of the FP32 multiplication energy consumption (35.5\% of FP16).} \deleted{These results establish a hardware-aligned design principle for efficient ANN-to-SNN conversion.} \added{These results establish a residual-driven encoding principle for efficient ANN-to-SNN conversion.}
 
 
 
