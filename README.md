@@ -92,6 +92,9 @@ pdflatex *_main.tex
 - 标注约定：黑字（与上一版一致）的改动 = \deleted 红删除线 + \added 蓝新增；已属 \added 的蓝字段落内部微调直接改写（保持蓝色）；\moved 橙色移位内容内的改动用行内红删蓝增（如 n → N）。
 - 已知小问题：\sout 内不能嵌 \cite（uLEM 限制），DCGS 引用处只标记括号；\deleted 内的文字在 PDF 中仍可见（红删除线），属修订标注预期效果。
 
+### 10. 贡献 2/3 去重与措辞（2026-12-01）
+- 贡献 2 末尾句原为 "PRIME can thus be applied on..."，与贡献 3 的 "we propose PRIME" 重复（PRIME 被两次"介绍"）且翻译腔重；改为以 scheme 为主语的自然表述："the resulting scheme runs on neuromorphic chips and maps efficiently onto current mainstream binary hardware"；PRIME 的命名只保留在贡献 3。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
