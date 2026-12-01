@@ -22,7 +22,7 @@
 - 3.4 硬件节（icml_method.tex）：式 (13) FP16 表示式 + 字段定义句 → \added 证明（式(3) p=E−15、式(8) S_i=M_{i−1}：依次 S_1=1、S_2=M_1，略其余 i）→ 比例句（T=2,D=3 仅 40.6% FP32 bit-transmission（81.3% FP16）、10.5% FP32 multiplication energy（35.5% FP16））→ 结论句（PRIME 可用于神经拟态芯片 + 主流二进制芯片高效实现，见附录 A/B）
 - 附录：Table 5/6 已合并（能耗栅格一份 + SNN/FP32、SNN/FP16 比率行组）；空壳附录节 Proof of Proposition / RMPA Example 已删；旧引用改上一版真实编号（Proof=Appendix A、RMPA Example=Appendix B）
 - 全文协调性修改（审查清单：工作区 icml_review_notes_2026-12-01.md）：硬件叙事降权（编码为主、硬件为自然红利）、衔接修复（common root→残差、related work 措辞、多阈值澄清、能耗=解析估计）、记号清理（D 单一定义、放大次数 n→N、删 n_i、证明 s_i→S_i）、口径统一（near-lossless T=2、比例句=摘要措辞、Bits 列定义、_n 注）
-- 贡献区不提附录；PRIME 命名只在贡献 3；贡献 2 末尾："the resulting scheme runs on neuromorphic chips and maps efficiently onto current mainstream binary hardware"
+- 贡献区不提附录；贡献 2 末尾用 3.4 末段开头句式："Therefore, PRIME can be applied on neuromorphic chips and can also be efficiently implemented on current mainstream binary hardware."；贡献 3 不重复引入 PRIME（"we propose PRIME, a unified ... that jointly addresses" → "PRIME forms a unified ... that jointly addresses"）
 - **标注约定**：黑字改动 = \deleted 红删除线 + \added 蓝新增；已属 \added 蓝字段内部微调直改（保持蓝色）；\moved 橙移位内容内改动用行内红删蓝增
 
 ## 环境与工具备忘
