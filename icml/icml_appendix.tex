@@ -150,8 +150,9 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
 
 \begin{table}[htbp]
     \centering
-    \caption{Total Energy Consumption and Energy Ratio Relative to FP32 for Different $(T,\,D)$ Configurations (Unit: pJ)}
+    \caption{Total Energy Consumption and Energy Ratio Relative to FP32\added{ and FP16} for Different $(T,\,D)$ Configurations (Unit: pJ)}
     \label{tab:power_consumption}
+    \movednote{(The energy ratio relative to FP16 is merged here from Table~6 of the previous version, and the duplicated energy grid in that table is removed.)}
     \resizebox{0.5\textwidth}{!}{%
     \begin{tabular}{lccc}
         \toprule
@@ -169,44 +170,21 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
     \resizebox{0.5\textwidth}{!}{%
     \begin{tabular}{lccc}
         \toprule
-        \makecell{\textbf{Energy Ratio} \\ \textbf{(SNN/FP32)}} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
+        \textbf{Energy Ratio} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
         \midrule
+        \multicolumn{4}{l}{\textbf{SNN/FP32}} \\
         $D{=}1$ & 2.43\% & 5.68\% & 8.92\% \\
         $D{=}2$ & 4.46\% & 8.92\% & 13.38\% \\
         $D{=}3$ & 5.27\% & 10.54\% & 15.81\% \\
+        \midrule
+        \multicolumn{4}{l}{\moved{\textbf{SNN/FP16}}} \\
+        \moved{$D{=}1$} & \moved{8.18\%} & \moved{19.09\%} & \moved{30.00\%} \\
+        \moved{$D{=}2$} & \moved{15.00\%} & \moved{30.00\%} & \moved{45.00\%} \\
+        \moved{$D{=}3$} & \moved{17.73\%} & \moved{35.45\%} & \moved{53.18\%} \\
         \bottomrule
     \end{tabular}}
 \end{table}
 
-\begin{table}[htbp]
-    \centering
-    \caption{Total Energy Consumption and Energy Ratio for Different $(T,\,D)$ Configurations (Unit: pJ)}
-    \label{tab:power_consumption_fp16}
-    \resizebox{0.5\textwidth}{!}{%
-    \begin{tabular}{lccc}
-        \toprule
-        \textbf{Energy (pJ)} & $D{=}1$ & $D{=}2$ & $D{=}3$ \\
-        \midrule
-        $T{=}1$ & 0.090 & 0.210 & 0.330 \\
-        $T{=}2$ & 0.165 & 0.330 & 0.495 \\
-        $T{=}3$ & 0.195 & 0.390 & 0.585 \\
-        \midrule
-        FP16 (ANN) & \multicolumn{3}{c}{1.100} \\
-        FP32 (ANN) & \multicolumn{3}{c}{3.700} \\
-        \bottomrule
-    \end{tabular}}
-    \vspace{0.8em}
-    \resizebox{0.5\textwidth}{!}{%
-    \begin{tabular}{lccc}
-        \toprule
-        \makecell{\textbf{Energy Ratio} \\ \textbf{(SNN/FP16)}} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
-        \midrule
-        $D{=}1$ & 8.18\% & 19.09\% & 30.00\% \\
-        $D{=}2$ & 15.00\% & 30.00\% & 45.00\% \\
-        $D{=}3$ & 17.73\% & 35.45\% & 53.18\% \\
-        \bottomrule
-    \end{tabular}}
-\end{table}
  
 \subsection{ bit-transmission cost between layers Evaluation}
  In traditional schemes, the  bit-transmission cost between layers depends on the data type: if the FP32 format is adopted, 32-bit data needs to be transmitted for each multiplication calculation; if the FP16 or BF16 format is adopted, 16-bit data needs to be transmitted for each multiplication calculation.

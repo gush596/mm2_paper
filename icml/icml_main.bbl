@@ -1,0 +1,442 @@
+\begin{thebibliography}{55}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[B.~Annapoorani(2023)]{energy_scale}
+B.~Annapoorani, P.~M.
+\newblock Performance measurement of energy efficient and highly scalable
+  hybrid adder.
+\newblock \emph{Computer Systems Science and Engineering}, 45\penalty0
+  (3):\penalty0 2659--2672, 2023.
+\newblock \doi{10.32604/csse.2023.025075}.
+\newblock URL \url{http://www.techscience.com/csse/v45n3/50715}.
+
+\bibitem[Bisk et~al.(2020)Bisk, Zellers, Bras, Gao, and Choi]{piqa}
+Bisk, Y., Zellers, R., Bras, R.~L., Gao, J., and Choi, Y.
+\newblock Piqa: Reasoning about physical commonsense in natural language.
+\newblock In \emph{Thirty-Fourth AAAI Conference on Artificial Intelligence},
+  2020.
+
+\bibitem[Bu et~al.(2022)Bu, Ding, Yu, and Huang]{bu2022optimized}
+Bu, T., Ding, J., Yu, Z., and Huang, T.
+\newblock Optimized potential initialization for low-latency spiking neural
+  networks.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  36\penalty0 (1):\penalty0 11--20, Jun. 2022.
+\newblock \doi{10.1609/aaai.v36i1.19874}.
+\newblock URL \url{https://ojs.aaai.org/index.php/AAAI/article/view/19874}.
+
+\bibitem[Bu et~al.(2023{\natexlab{a}})Bu, Fang, Ding, Dai, Yu, and Huang]{QCFS}
+Bu, T., Fang, W., Ding, J., Dai, P., Yu, Z., and Huang, T.
+\newblock Optimal ann-snn conversion for high-accuracy and ultra-low-latency
+  spiking neural networks.
+\newblock \emph{arXiv preprint arXiv:2303.04347}, 2023{\natexlab{a}}.
+
+\bibitem[Bu et~al.(2023{\natexlab{b}})Bu, Fang, Ding, Dai, Yu, and
+  Huang]{bu2023optimal}
+Bu, T., Fang, W., Ding, J., Dai, P., Yu, Z., and Huang, T.
+\newblock Optimal ann-snn conversion for high-accuracy and ultra-low-latency
+  spiking neural networks.
+\newblock \emph{arXiv preprint arXiv:2303.04347}, 2023{\natexlab{b}}.
+
+\bibitem[Bu et~al.(2025)Bu, Li, and Yu]{bu2025inference}
+Bu, T., Li, M., and Yu, Z.
+\newblock Inference-scale complexity in ann-snn conversion for high-performance
+  and low-power applications.
+\newblock In \emph{Proceedings of the Computer Vision and Pattern Recognition
+  Conference}, pp.\  24387--24397, 2025.
+
+\bibitem[Cao et~al.(2015)Cao, Chen, and Khosla]{cao2015spiking}
+Cao, Y., Chen, Y., and Khosla, D.
+\newblock Spiking deep convolutional neural networks for energy-efficient
+  object recognition.
+\newblock \emph{International Journal of Computer Vision}, 113\penalty0
+  (1):\penalty0 54--66, 2015.
+
+\bibitem[Chen et~al.(2025{\natexlab{a}})Chen, Song, Song, Chen, Lv, and
+  Sun]{fas}
+Chen, L., Song, X., Song, A., Chen, B., Lv, J., and Sun, Y.
+\newblock Fas: Fast ann-snn conversion for spiking large language models,
+  2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2502.04405}.
+
+\bibitem[Chen et~al.(2025{\natexlab{b}})Chen, Song, and Sun]{las}
+Chen, L., Song, X., and Sun, Y.
+\newblock Las: Loss-less ann-snn conversion for fully spike-driven large
+  language models, 2025{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2505.09659}.
+
+\bibitem[Clark et~al.(2018)Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick,
+  and Tafjord]{arc}
+Clark, P., Cowhey, I., Etzioni, O., Khot, T., Sabharwal, A., Schoenick, C., and
+  Tafjord, O.
+\newblock Think you have solved question answering? try arc, the ai2 reasoning
+  challenge.
+\newblock \emph{arXiv:1803.05457v1}, 2018.
+
+\bibitem[Davies et~al.(2018)Davies, Srinivasa, Lin, Chinya, Cao, Choday, Dimou,
+  Joshi, Imam, Jain, Liao, Lin, Lines, Liu, Mathaikutty, McCoy, Paul, Tse,
+  Venkataramanan, Weng, Wild, Yang, and Wang]{davies2018loihi}
+Davies, M., Srinivasa, N., Lin, T.-H., Chinya, G., Cao, Y., Choday, S.~H.,
+  Dimou, G., Joshi, P., Imam, N., Jain, S., Liao, Y., Lin, C.-K., Lines, A.,
+  Liu, R., Mathaikutty, D., McCoy, S., Paul, A., Tse, J., Venkataramanan, G.,
+  Weng, Y.-H., Wild, A., Yang, Y., and Wang, H.
+\newblock Loihi: A neuromorphic manycore processor with on-chip learning.
+\newblock \emph{IEEE Micro}, 38\penalty0 (1):\penalty0 82--99, 2018.
+\newblock \doi{10.1109/MM.2018.112130359}.
+
+\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and Fei-Fei]{Imagenet}
+Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., and Fei-Fei, L.
+\newblock Imagenet: A large-scale hierarchical image database.
+\newblock In \emph{2009 IEEE Conference on Computer Vision and Pattern
+  Recognition}, pp.\  248--255, 2009.
+\newblock \doi{10.1109/CVPR.2009.5206848}.
+
+\bibitem[Deng \& Gu(2021)Deng and Gu]{TS}
+Deng, S. and Gu, S.
+\newblock Optimal conversion of conventional artificial neural networks to
+  spiking neural networks.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Diehl et~al.(2015)Diehl, Neil, Binas, Cook, Liu, and
+  Pfeiffer]{diehl2015fast}
+Diehl, P.~U., Neil, D., Binas, J., Cook, M., Liu, S.-C., and Pfeiffer, M.
+\newblock Fast-classifying, high-accuracy spiking deep networks through weight
+  and threshold balancing.
+\newblock In \emph{2015 International joint conference on neural networks
+  (IJCNN)}, pp.\  1--8. ieee, 2015.
+
+\bibitem[Ding et~al.(2021)Ding, Yu, Tian, and Huang]{ding2021optimal}
+Ding, J., Yu, Z., Tian, Y., and Huang, T.
+\newblock Optimal ann-snn conversion for fast and accurate inference in deep
+  spiking neural networks.
+\newblock \emph{arXiv preprint arXiv:2105.11654}, 2021.
+
+\bibitem[Fang et~al.(2023)Fang, Chen, Ding, Yu, Masquelier, Chen, Huang, Zhou,
+  Li, and Tian]{jelly}
+Fang, W., Chen, Y., Ding, J., Yu, Z., Masquelier, T., Chen, D., Huang, L.,
+  Zhou, H., Li, G., and Tian, Y.
+\newblock Spikingjelly: An open-source machine learning infrastructure platform
+  for spike-based intelligence.
+\newblock \emph{Science Advances}, 9\penalty0 (40):\penalty0 eadi1480, 2023.
+\newblock \doi{10.1126/sciadv.adi1480}.
+\newblock URL \url{https://www.science.org/doi/abs/10.1126/sciadv.adi1480}.
+
+\bibitem[Gao et~al.(2024)Gao, Tow, Abbasi, Biderman, Black, DiPofi, Foster,
+  Golding, Hsu, Le~Noac'h, Li, McDonell, Muennighoff, Ociepa, Phang, Reynolds,
+  Schoelkopf, Skowron, Sutawika, Tang, Thite, Wang, Wang, and
+  Zou]{eval-harness}
+Gao, L., Tow, J., Abbasi, B., Biderman, S., Black, S., DiPofi, A., Foster, C.,
+  Golding, L., Hsu, J., Le~Noac'h, A., Li, H., McDonell, K., Muennighoff, N.,
+  Ociepa, C., Phang, J., Reynolds, L., Schoelkopf, H., Skowron, A., Sutawika,
+  L., Tang, E., Thite, A., Wang, B., Wang, K., and Zou, A.
+\newblock The language model evaluation harness, 07 2024.
+\newblock URL \url{https://zenodo.org/records/12608602}.
+
+\bibitem[Gerstner et~al.(2014)Gerstner, Kistler, Naud, and
+  Paninski]{gerstner2014neuronal}
+Gerstner, W., Kistler, W.~M., Naud, R., and Paninski, L.
+\newblock \emph{Neuronal dynamics: From single neurons to networks and models
+  of cognition}.
+\newblock Cambridge University Press, 2014.
+
+\bibitem[Gygax \& Zenke(2024)Gygax and Zenke]{gygax2024}
+Gygax, J. and Zenke, F.
+\newblock Elucidating the theoretical underpinnings of surrogate gradient
+  learning in spiking neural networks, 2024.
+
+\bibitem[Hao et~al.(2023{\natexlab{a}})Hao, Bu, Ding, Huang, and Yu]{SRP}
+Hao, Z., Bu, T., Ding, J., Huang, T., and Yu, Z.
+\newblock Reducing ann-snn conversion error through residual membrane
+  potential.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  37\penalty0 (1):\penalty0 11--21, Jun. 2023{\natexlab{a}}.
+\newblock \doi{10.1609/aaai.v37i1.25071}.
+
+\bibitem[Hao et~al.(2023{\natexlab{b}})Hao, Bu, Ding, Huang, and
+  Yu]{hao2023reducing}
+Hao, Z., Bu, T., Ding, J., Huang, T., and Yu, Z.
+\newblock Reducing ann-snn conversion error through residual membrane
+  potential, 2023{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2302.02091}.
+
+\bibitem[Hao et~al.(2023{\natexlab{c}})Hao, Ding, Bu, Huang, and
+  Yu]{hao2023bridging}
+Hao, Z., Ding, J., Bu, T., Huang, T., and Yu, Z.
+\newblock Bridging the gap between {ANN}s and {SNN}s by calibrating offset
+  spikes.
+\newblock In \emph{The Eleventh International Conference on Learning
+  Representations}, 2023{\natexlab{c}}.
+
+\bibitem[Hendrycks et~al.(2020)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt]{mmlu}
+Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., and
+  Steinhardt, J.
+\newblock Measuring massive multitask language understanding.
+\newblock \emph{CoRR}, abs/2009.03300, 2020.
+\newblock URL \url{https://arxiv.org/abs/2009.03300}.
+
+\bibitem[Horowitz(2014)]{energy}
+Horowitz, M.
+\newblock 1.1 computing's energy problem (and what we can do about it).
+\newblock In \emph{2014 IEEE International Solid-State Circuits Conference
+  Digest of Technical Papers (ISSCC)}, pp.\  10--14, 2014.
+\newblock \doi{10.1109/ISSCC.2014.6757323}.
+
+\bibitem[Huang et~al.(2024{\natexlab{a}})Huang, Shi, Hao, Bu, Ding, Yu, and
+  Huang]{ECMT}
+Huang, Z., Shi, X., Hao, Z., Bu, T., Ding, J., Yu, Z., and Huang, T.
+\newblock Towards high-performance spiking transformers from {ANN} to {SNN}
+  conversion.
+\newblock In Cai, J., Kankanhalli, M.~S., Prabhakaran, B., Boll, S.,
+  Subramanian, R., Zheng, L., Singh, V.~K., C{\'{e}}sar, P., Xie, L., and Xu,
+  D. (eds.), \emph{Proceedings of the 32nd {ACM} International Conference on
+  Multimedia, {MM} 2024, Melbourne, VIC, Australia, 28 October 2024 - 1
+  November 2024}, pp.\  10688--10697. {ACM}, 2024{\natexlab{a}}.
+\newblock \doi{10.1145/3664647.3680620}.
+
+\bibitem[Huang et~al.(2024{\natexlab{b}})Huang, Shi, Hao, Bu, Ding, Yu, and
+  Huang]{huang2024towards}
+Huang, Z., Shi, X., Hao, Z., Bu, T., Ding, J., Yu, Z., and Huang, T.
+\newblock Towards high-performance spiking transformers from ann to snn
+  conversion.
+\newblock In \emph{Proceedings of the 32nd ACM international conference on
+  multimedia}, pp.\  10688--10697, 2024{\natexlab{b}}.
+
+\bibitem[Huang et~al.(2025{\natexlab{a}})Huang, Fang, Bu, Xue, Hao, Liu, Tang,
+  Yu, and Huang]{dcgs}
+Huang, Z., Fang, W., Bu, T., Xue, P., Hao, Z., Liu, W., Tang, Y., Yu, Z., and
+  Huang, T.
+\newblock Differential coding for training-free ann-to-snn conversion,
+  2025{\natexlab{a}}.
+\newblock URL \url{https:%arxiv.org/abs/2503.00301}.
+
+\bibitem[Huang et~al.(2025{\natexlab{b}})Huang, Fang, Bu, Xue, Hao, Liu, Tang,
+  Yu, and Huang]{huang2025differential}
+Huang, Z., Fang, W., Bu, T., Xue, P., Hao, Z., Liu, W., Tang, Y., Yu, Z., and
+  Huang, T.
+\newblock Differential coding for training-free ann-to-snn conversion.
+\newblock \emph{arXiv preprint arXiv:2503.00301}, 2025{\natexlab{b}}.
+
+\bibitem[Hwang et~al.(2024)Hwang, Lee, Park, Lee, and
+  Kung]{hwang2024spikedattention}
+Hwang, S., Lee, S., Park, D., Lee, D., and Kung, J.
+\newblock Spikedattention: Training-free and fully spike-driven
+  transformer-to-snn conversion with winner-oriented spike shift for softmax
+  operation.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  37:\penalty0 67422--67445, 2024.
+
+\bibitem[Izhikevich(2003)]{izhikevich2003simple}
+Izhikevich, E.~M.
+\newblock Simple model of spiking neurons.
+\newblock \emph{IEEE Transactions on neural networks}, 14\penalty0
+  (6):\penalty0 1569--1572, 2003.
+
+\bibitem[Jiang et~al.(2024{\natexlab{a}})Jiang, Hu, Zhang, Gao, Liu, Fang, and
+  Chen]{STA}
+Jiang, Y., Hu, K., Zhang, T., Gao, H., Liu, Y., Fang, Y., and Chen, F.
+\newblock Spatio-temporal approximation: A training-free {SNN} conversion for
+  transformers.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}, 2024{\natexlab{a}}.
+
+\bibitem[Jiang et~al.(2024{\natexlab{b}})Jiang, Hu, Zhang, Gao, Liu, Fang, and
+  Chen]{jiang2024spatio}
+Jiang, Y., Hu, K., Zhang, T., Gao, H., Liu, Y., Fang, Y., and Chen, F.
+\newblock Spatio-temporal approximation: A training-free snn conversion for
+  transformers.
+\newblock In \emph{The twelfth international conference on learning
+  representations}, 2024{\natexlab{b}}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Chen, Li, Liu, Gao, Zhang, and
+  Fang]{adaptive}
+Jiang, Y., Chen, F., Li, Y., Liu, Y., Gao, H., Zhang, T., and Fang, Y.
+\newblock Adaptive fission: Post-training encoding for low-latency spike neural
+  networks.
+\newblock In \emph{The Thirty-ninth Annual Conference on Neural Information
+  Processing Systems}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=2zZzdAMyYi}.
+
+\bibitem[kang you et~al.(2024)kang you, Xu, Nie, Deng, Guo, Wang, and
+  He]{spikeziptf}
+kang you, Xu, Z., Nie, C., Deng, Z., Guo, Q., Wang, X., and He, Z.
+\newblock Spike{ZIP}-{TF}: Conversion is all you need for transformer-based
+  {SNN}.
+\newblock In \emph{Forty-first International Conference on Machine Learning},
+  2024.
+
+\bibitem[Kim et~al.(2018)Kim, Kim, Huh, Lee, and Choi]{kim2018deep}
+Kim, J., Kim, H., Huh, S., Lee, J., and Choi, K.
+\newblock Deep neural networks with weighted spikes.
+\newblock \emph{Neurocomputing}, 311:\penalty0 373--386, 2018.
+
+\bibitem[Krizhevsky(2009)]{cifar}
+Krizhevsky, A.
+\newblock Learning multiple layers of features from tiny images.
+\newblock Technical report, 2009.
+\newblock URL \url{https://api.semanticscholar.org/CorpusID:18268744}.
+
+\bibitem[Liu et~al.(2020)Liu, Luo, Wu, Liu, Lim, et~al.]{liu2020birealnet}
+Liu, Z., Luo, W., Wu, B., Liu, X., Lim, J., et~al.
+\newblock Bi-real net: Binarizing deep network towards real-network
+  performance.
+\newblock volume 128, pp.\  202--219. Springer, 2020.
+
+\bibitem[Maass(1997)]{maass1997networks}
+Maass, W.
+\newblock Networks of spiking neurons: The third generation of neural network
+  models.
+\newblock \emph{Neural networks}, 10\penalty0 (9):\penalty0 1659--1671, 1997.
+
+\bibitem[Qin et~al.(2020)Qin, Gong, Liu, Shen, Wei, Yu, and
+  Song]{qin2020binary}
+Qin, H., Gong, R., Liu, X., Shen, M., Wei, Z., Yu, F., and Song, J.
+\newblock Binary neural networks: A survey.
+\newblock \emph{Pattern Recognition}, 105:\penalty0 107281, 2020.
+
+\bibitem[Rueckauer et~al.(2017)Rueckauer, Lungu, Hu, Pfeiffer, and
+  Liu]{rueckauer2017conversion}
+Rueckauer, B., Lungu, I.-A., Hu, Y., Pfeiffer, M., and Liu, S.-C.
+\newblock Conversion of continuous-valued deep networks to efficient
+  event-driven networks for image classification.
+\newblock \emph{Frontiers in Neuroscience}, 11, 2017.
+\newblock ISSN 1662-453X.
+\newblock \doi{10.3389/fnins.2017.00682}.
+
+\bibitem[Tandon et~al.(2019)Tandon, Mishra, Sakaguchi, Bosselut, and
+  Clark]{wiqa}
+Tandon, N., Mishra, B.~D., Sakaguchi, K., Bosselut, A., and Clark, P.
+\newblock Wiqa: A dataset for "what if ..." reasoning over procedural text.
+\newblock \emph{arXiv:1909.04739v1}, 2019.
+
+\bibitem[Touvron et~al.(2023)Touvron, Martin, Stone, Albert, Almahairi, Babaei,
+  Bashlykov, Batra, Bhargava, Bhosale, Bikel, Blecher, Ferrer, Chen, Cucurull,
+  Esiobu, Fernandes, Fu, Fu, Fuller, Gao, Goswami, Goyal, Hartshorn, Hosseini,
+  Hou, Inan, Kardas, Kerkez, Khabsa, Kloumann, Korenev, Koura, Lachaux, Lavril,
+  Lee, Liskovich, Lu, Mao, Martinet, Mihaylov, Mishra, Molybog, Nie, Poulton,
+  Reizenstein, Rungta, Saladi, Schelten, Silva, Smith, Subramanian, Tan, Tang,
+  Taylor, Williams, Kuan, Xu, Yan, Zarov, Zhang, Fan, Kambadur, Narang,
+  Rodriguez, Stojnic, Edunov, and Scialom]{llama2}
+Touvron, H., Martin, L., Stone, K., Albert, P., Almahairi, A., Babaei, Y.,
+  Bashlykov, N., Batra, S., Bhargava, P., Bhosale, S., Bikel, D., Blecher, L.,
+  Ferrer, C.~C., Chen, M., Cucurull, G., Esiobu, D., Fernandes, J., Fu, J., Fu,
+  W., Fuller, B., Gao, C., Goswami, V., Goyal, N., Hartshorn, A., Hosseini, S.,
+  Hou, R., Inan, H., Kardas, M., Kerkez, V., Khabsa, M., Kloumann, I., Korenev,
+  A., Koura, P.~S., Lachaux, M.-A., Lavril, T., Lee, J., Liskovich, D., Lu, Y.,
+  Mao, Y., Martinet, X., Mihaylov, T., Mishra, P., Molybog, I., Nie, Y.,
+  Poulton, A., Reizenstein, J., Rungta, R., Saladi, K., Schelten, A., Silva,
+  R., Smith, E.~M., Subramanian, R., Tan, X.~E., Tang, B., Taylor, R.,
+  Williams, A., Kuan, J.~X., Xu, P., Yan, Z., Zarov, I., Zhang, Y., Fan, A.,
+  Kambadur, M., Narang, S., Rodriguez, A., Stojnic, R., Edunov, S., and
+  Scialom, T.
+\newblock Llama 2: Open foundation and fine-tuned chat models, 2023.
+\newblock URL \url{https://arxiv.org/abs/2307.09288}.
+
+\bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Deng, Wei, Zhang, Wang, Sun,
+  Zhang, Liu, Xie, and Zhang]{wang2026training}
+Wang, J., Deng, X., Wei, W., Zhang, D., Wang, S., Sun, Q., Zhang, J., Liu, H.,
+  Xie, N., and Zhang, M.
+\newblock Training-free ann-to-snn conversion for high-performance spiking
+  transformer, 2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2508.07710}.
+
+\bibitem[Wang et~al.(2022{\natexlab{a}})Wang, Zhang, Chen, and Qu]{SNM}
+Wang, Y., Zhang, M., Chen, Y., and Qu, H.
+\newblock Signed neuron with memory: Towards simple, accurate and
+  high-efficient ann-snn conversion.
+\newblock In \emph{Proceedings of the International Joint Conference on
+  Artificial Intelligence}, pp.\  2501--2508, 2022{\natexlab{a}}.
+
+\bibitem[Wang et~al.(2022{\natexlab{b}})Wang, Zhang, Chen, and
+  Qu]{wang2022signed}
+Wang, Y., Zhang, M., Chen, Y., and Qu, H.
+\newblock Signed neuron with memory: Towards simple, accurate and
+  high-efficient ann-snn conversion.
+\newblock In \emph{IJCAI}, pp.\  2501--2508, 2022{\natexlab{b}}.
+
+\bibitem[Wang et~al.(2022{\natexlab{c}})Wang, Gu, Goh, Zhou, and
+  Luo]{wang2022efficient}
+Wang, Z., Gu, X., Goh, R. S.~M., Zhou, J.~T., and Luo, T.
+\newblock Efficient spiking neural networks with radix encoding.
+\newblock \emph{IEEE Transactions on Neural Networks and Learning Systems},
+  35\penalty0 (3):\penalty0 3689--3701, 2022{\natexlab{c}}.
+
+\bibitem[Wang et~al.(2022{\natexlab{d}})Wang, Lian, Zhang, Cui, Yan, and
+  Tang]{wang2022towards}
+Wang, Z., Lian, S., Zhang, Y., Cui, X., Yan, R., and Tang, H.
+\newblock Towards lossless ann-snn conversion under ultra-low latency with
+  dual-phase optimization.
+\newblock \emph{arXiv preprint arXiv:2205.07473}, 2022{\natexlab{d}}.
+
+\bibitem[Wang et~al.(2023)Wang, Fang, Cao, Zhang, Wang, and Xu]{MST}
+Wang, Z., Fang, Y., Cao, J., Zhang, Q., Wang, Z., and Xu, R.
+\newblock Masked spiking transformer.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pp.\  1761--1771, 2023.
+
+\bibitem[Wang et~al.(2025{\natexlab{b}})Wang, Fang, Cao, Ren, and
+  Xu]{wang2025adaptive}
+Wang, Z., Fang, Y., Cao, J., Ren, H., and Xu, R.
+\newblock Adaptive calibration: A unified conversion framework of spiking
+  neural networks.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  39\penalty0 (2):\penalty0 1583--1591, Apr. 2025{\natexlab{b}}.
+\newblock \doi{10.1609/aaai.v39i2.32150}.
+\newblock URL \url{https://ojs.aaai.org/index.php/AAAI/article/view/32150}.
+
+\bibitem[Xing et~al.(2024)Xing, Gao, Zhang, Clifton, Xiao, Du, Li, and
+  Zhang]{xing2024spikellm}
+Xing, X., Gao, B., Zhang, Z., Clifton, D.~A., Xiao, S., Du, L., Li, G., and
+  Zhang, J.
+\newblock Spikellm: Scaling up spiking neural network to large language models
+  via saliency-based spiking.
+\newblock \emph{arXiv preprint arXiv:2407.04752}, 2024.
+
+\bibitem[Xing et~al.(2025)Xing, Gao, Zhang, Clifton, Xiao, Du, Li, and
+  Zhang]{spikellm}
+Xing, X., Gao, B., Zhang, Z., Clifton, D.~A., Xiao, S., Du, L., Li, G., and
+  Zhang, J.
+\newblock Spikellm: Scaling up spiking neural network to large language models
+  via saliency-based spiking, 2025.
+\newblock URL \url{https://arxiv.org/abs/2407.04752}.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
+  Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang,
+  Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang,
+  Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su,
+  Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu]{qwen3}
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., Gao, C.,
+  Huang, C., Lv, C., Zheng, C., Liu, D., Zhou, F., Huang, F., Hu, F., Ge, H.,
+  Wei, H., Lin, H., Tang, J., Yang, J., Tu, J., Zhang, J., Yang, J., Yang, J.,
+  Zhou, J., Zhou, J., Lin, J., Dang, K., Bao, K., Yang, K., Yu, L., Deng, L.,
+  Li, M., Xue, M., Li, M., Zhang, P., Wang, P., Zhu, Q., Men, R., Gao, R., Liu,
+  S., Luo, S., Li, T., Tang, T., Yin, W., Ren, X., Wang, X., Zhang, X., Ren,
+  X., Fan, Y., Su, Y., Zhang, Y., Zhang, Y., Wan, Y., Liu, Y., Wang, Z., Cui,
+  Z., Zhang, Z., Zhou, Z., and Qiu, Z.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[You et~al.(2024)You, Xu, Nie, Deng, Guo, Wang, and
+  He]{you2024spikezip}
+You, K., Xu, Z., Nie, C., Deng, Z., Guo, Q., Wang, X., and He, Z.
+\newblock Spikezip-tf: Conversion is all you need for transformer-based snn.
+\newblock \emph{arXiv preprint arXiv:2406.03470}, 2024.
+
+\bibitem[Zhang et~al.(2022)Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan,
+  Diab, Li, Lin, et~al.]{zhang2022opt}
+Zhang, S., Roller, S., Goyal, N., Artetxe, M., Chen, M., Chen, S., Dewan, C.,
+  Diab, M., Li, X., Lin, X.~V., et~al.
+\newblock Opt: Open pre-trained transformer language models.
+\newblock \emph{arXiv preprint arXiv:2205.01068}, 2022.
+
+\bibitem[Zhu et~al.(2024)Zhu, Ding, Huang, Xie, and Yu]{zhu2024osr}
+Zhu, Y., Ding, J., Huang, T., Xie, X., and Yu, Z.
+\newblock Online stabilization of spiking neural networks.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}, 2024.
+
+\end{thebibliography}

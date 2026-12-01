@@ -1,0 +1,176 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\citation{gerstner2014neuronal,izhikevich2003simple}
+\citation{maass1997networks,davies2018loihi}
+\citation{gygax2024,zhu2024osr}
+\citation{cao2015spiking}
+\citation{rueckauer2017conversion}
+\citation{jelly}
+\citation{dcgs,spikellm}
+\HyPL@Entry{0<</S/D>>}
+\citation{bu2022optimized}
+\citation{bu2023optimal}
+\citation{ding2021optimal,wang2022towards}
+\citation{you2024spikezip}
+\citation{xing2024spikellm}
+\citation{rueckauer2017conversion,diehl2015fast}
+\citation{hao2023reducing,hao2023bridging}
+\citation{wang2022signed}
+\citation{wang2025adaptive,bu2025inference}
+\citation{kim2018deep,wang2022efficient}
+\citation{huang2025differential}
+\citation{huang2024towards}
+\citation{jiang2024spatio}
+\citation{hwang2024spikedattention}
+\citation{you2024spikezip,wang2022signed,huang2025differential,huang2024towards}
+\citation{you2024spikezip,wang2022signed,wang2026training}
+\newlabel{sec:pre}{{3.1}{2}{}{subsection.3.1}{}}
+\newlabel{sec:method-ic}{{3.2}{3}{}{subsection.3.2}{}}
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{Integral_Coding}{{1}{3}{Comparison between the traditional MTN and the proposed MTN with RMPA. \textbf {Upper}: For the traditional MTN, the input current is injected at each timestep, necessitating repeated accumulation operations of the input. The neuron maintains $2n$ pre-set thresholds and compares its membrane potential against all of them to determine which spike to fire. This results in redundant storage and computational overhead for threshold comparison per time step. \textbf {Lower}: For the proposed MTN with RMPA, the input current is injected only once at the beginning, requiring no additional accumulation operation. Instead of comparing against multiple thresholds, the neuron adaptively sets the only threshold $\theta ^\ell = 2^p$ based on the input strength (Eq.~\ref {eqa:thres}). At each timestep, a spike is fired if the residual potential after doubling exceeds $\theta ^\ell $. Thus, only one threshold comparison is required, greatly reducing the computational overhead and the storage overhead from $\mathcal {O}(n)$ to $\mathcal {O}(1)$. \relax }{figure.caption.1}{}}
+\newlabel{eqa:thres}{{3}{3}{}{equation.3.3}{}}
+\newlabel{eqa:reset}{{4}{3}{}{equation.3.4}{}}
+\newlabel{eqa:rmpa}{{5}{3}{}{equation.3.5}{}}
+\newlabel{eqa:spike:old}{{7}{3}{}{equation.3.7}{}}
+\newlabel{eqa:spike}{{8}{3}{}{equation.3.8}{}}
+\citation{hao2023bridging}
+\citation{hao2023bridging}
+\newlabel{sec:error-analysis}{{3.3}{4}{}{subsection.3.3}{}}
+\newlabel{prop:rmpa-mtn-error-bound}{{1}{4}{\moved {Error Bound of RMPA-based MTN}}{proposition.1}{}}
+\citation{TS}
+\citation{SNM}
+\citation{QCFS}
+\citation{SRP}
+\citation{MST}
+\citation{STA}
+\citation{spikeziptf}
+\citation{ECMT}
+\citation{adaptive}
+\citation{QCFS}
+\citation{dcgs}
+\citation{Imagenet}
+\citation{cifar}
+\citation{ECMT}
+\citation{dcgs}
+\citation{qwen3,llama2,zhang2022opt}
+\citation{mmlu,piqa,wiqa,arc}
+\citation{eval-harness}
+\citation{spikellm}
+\citation{fas}
+\citation{las}
+\newlabel{sec:hw}{{3.4}{5}{}{subsection.3.4}{}}
+\newlabel{eqa:fp16}{{13}{5}{}{equation.3.13}{}}
+\bibstyle{icml2026}
+\bibdata{reference}
+\bibcite{energy_scale}{{1}{2023}{{B.~Annapoorani}}{{}}}
+\bibcite{piqa}{{2}{2020}{{Bisk et~al.}}{{Bisk, Zellers, Bras, Gao, and Choi}}}
+\bibcite{bu2022optimized}{{3}{2022}{{Bu et~al.}}{{Bu, Ding, Yu, and Huang}}}
+\newlabel{tab:comparison}{{1}{6}{Performance comparison of different methods on the ImageNet-1K dataset. ``Bits'' denotes the total number of bits transmitted across all timesteps (i.e., the cumulative bit-width of the spike over $T$ steps), reflecting the inter-layer data transmission cost during inference.\relax }{table.caption.2}{}}
+\newlabel{tab:commonsense}{{2}{7}{Performance Comparison on Common Sense Reasoning Tasks (\%). ``Bits'' denotes the total bits transmitted across all timesteps, reflecting the data transmission cost during inference.\relax }{table.caption.3}{}}
+\newlabel{tab:ablation2}{{3}{7}{Ablation study on lightweight threshold-range optimization via exponent-bit width reduction (\texttt {width=4}) on ImageNet-1K, evaluated across different $(T, D)$ settings. \texttt {Default} refers to the full fp16 exponent-bit width , with spike conversion applied to $k$ and $v$ only in Transformer blocks.\relax }{table.caption.4}{}}
+\bibcite{QCFS}{{4}{2023{a}}{{Bu et~al.}}{{Bu, Fang, Ding, Dai, Yu, and Huang}}}
+\bibcite{bu2023optimal}{{5}{2023{b}}{{Bu et~al.}}{{Bu, Fang, Ding, Dai, Yu, and Huang}}}
+\bibcite{bu2025inference}{{6}{2025}{{Bu et~al.}}{{Bu, Li, and Yu}}}
+\bibcite{cao2015spiking}{{7}{2015}{{Cao et~al.}}{{Cao, Chen, and Khosla}}}
+\bibcite{fas}{{8}{2025{a}}{{Chen et~al.}}{{Chen, Song, Song, Chen, Lv, and Sun}}}
+\bibcite{las}{{9}{2025{b}}{{Chen et~al.}}{{Chen, Song, and Sun}}}
+\bibcite{arc}{{10}{2018}{{Clark et~al.}}{{Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick, and Tafjord}}}
+\bibcite{davies2018loihi}{{11}{2018}{{Davies et~al.}}{{Davies, Srinivasa, Lin, Chinya, Cao, Choday, Dimou, Joshi, Imam, Jain, Liao, Lin, Lines, Liu, Mathaikutty, McCoy, Paul, Tse, Venkataramanan, Weng, Wild, Yang, and Wang}}}
+\bibcite{Imagenet}{{12}{2009}{{Deng et~al.}}{{Deng, Dong, Socher, Li, Li, and Fei-Fei}}}
+\bibcite{TS}{{13}{2021}{{Deng \& Gu}}{{Deng and Gu}}}
+\bibcite{diehl2015fast}{{14}{2015}{{Diehl et~al.}}{{Diehl, Neil, Binas, Cook, Liu, and Pfeiffer}}}
+\bibcite{ding2021optimal}{{15}{2021}{{Ding et~al.}}{{Ding, Yu, Tian, and Huang}}}
+\bibcite{jelly}{{16}{2023}{{Fang et~al.}}{{Fang, Chen, Ding, Yu, Masquelier, Chen, Huang, Zhou, Li, and Tian}}}
+\bibcite{eval-harness}{{17}{2024}{{Gao et~al.}}{{Gao, Tow, Abbasi, Biderman, Black, DiPofi, Foster, Golding, Hsu, Le~Noac'h, Li, McDonell, Muennighoff, Ociepa, Phang, Reynolds, Schoelkopf, Skowron, Sutawika, Tang, Thite, Wang, Wang, and Zou}}}
+\bibcite{gerstner2014neuronal}{{18}{2014}{{Gerstner et~al.}}{{Gerstner, Kistler, Naud, and Paninski}}}
+\bibcite{gygax2024}{{19}{2024}{{Gygax \& Zenke}}{{Gygax and Zenke}}}
+\bibcite{SRP}{{20}{2023{a}}{{Hao et~al.}}{{Hao, Bu, Ding, Huang, and Yu}}}
+\bibcite{hao2023reducing}{{21}{2023{b}}{{Hao et~al.}}{{Hao, Bu, Ding, Huang, and Yu}}}
+\bibcite{hao2023bridging}{{22}{2023{c}}{{Hao et~al.}}{{Hao, Ding, Bu, Huang, and Yu}}}
+\bibcite{mmlu}{{23}{2020}{{Hendrycks et~al.}}{{Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}}}
+\bibcite{energy}{{24}{2014}{{Horowitz}}{{}}}
+\bibcite{ECMT}{{25}{2024{a}}{{Huang et~al.}}{{Huang, Shi, Hao, Bu, Ding, Yu, and Huang}}}
+\bibcite{huang2024towards}{{26}{2024{b}}{{Huang et~al.}}{{Huang, Shi, Hao, Bu, Ding, Yu, and Huang}}}
+\bibcite{dcgs}{{27}{2025{a}}{{Huang et~al.}}{{Huang, Fang, Bu, Xue, Hao, Liu, Tang, Yu, and Huang}}}
+\bibcite{huang2025differential}{{28}{2025{b}}{{Huang et~al.}}{{Huang, Fang, Bu, Xue, Hao, Liu, Tang, Yu, and Huang}}}
+\bibcite{hwang2024spikedattention}{{29}{2024}{{Hwang et~al.}}{{Hwang, Lee, Park, Lee, and Kung}}}
+\bibcite{izhikevich2003simple}{{30}{2003}{{Izhikevich}}{{}}}
+\bibcite{STA}{{31}{2024{a}}{{Jiang et~al.}}{{Jiang, Hu, Zhang, Gao, Liu, Fang, and Chen}}}
+\bibcite{jiang2024spatio}{{32}{2024{b}}{{Jiang et~al.}}{{Jiang, Hu, Zhang, Gao, Liu, Fang, and Chen}}}
+\bibcite{adaptive}{{33}{2025}{{Jiang et~al.}}{{Jiang, Chen, Li, Liu, Gao, Zhang, and Fang}}}
+\bibcite{spikeziptf}{{34}{2024}{{kang you et~al.}}{{kang you, Xu, Nie, Deng, Guo, Wang, and He}}}
+\bibcite{kim2018deep}{{35}{2018}{{Kim et~al.}}{{Kim, Kim, Huh, Lee, and Choi}}}
+\bibcite{cifar}{{36}{2009}{{Krizhevsky}}{{}}}
+\bibcite{liu2020birealnet}{{37}{2020}{{Liu et~al.}}{{Liu, Luo, Wu, Liu, Lim, et~al.}}}
+\bibcite{maass1997networks}{{38}{1997}{{Maass}}{{}}}
+\bibcite{qin2020binary}{{39}{2020}{{Qin et~al.}}{{Qin, Gong, Liu, Shen, Wei, Yu, and Song}}}
+\bibcite{rueckauer2017conversion}{{40}{2017}{{Rueckauer et~al.}}{{Rueckauer, Lungu, Hu, Pfeiffer, and Liu}}}
+\bibcite{wiqa}{{41}{2019}{{Tandon et~al.}}{{Tandon, Mishra, Sakaguchi, Bosselut, and Clark}}}
+\bibcite{llama2}{{42}{2023}{{Touvron et~al.}}{{Touvron, Martin, Stone, Albert, Almahairi, Babaei, Bashlykov, Batra, Bhargava, Bhosale, Bikel, Blecher, Ferrer, Chen, Cucurull, Esiobu, Fernandes, Fu, Fu, Fuller, Gao, Goswami, Goyal, Hartshorn, Hosseini, Hou, Inan, Kardas, Kerkez, Khabsa, Kloumann, Korenev, Koura, Lachaux, Lavril, Lee, Liskovich, Lu, Mao, Martinet, Mihaylov, Mishra, Molybog, Nie, Poulton, Reizenstein, Rungta, Saladi, Schelten, Silva, Smith, Subramanian, Tan, Tang, Taylor, Williams, Kuan, Xu, Yan, Zarov, Zhang, Fan, Kambadur, Narang, Rodriguez, Stojnic, Edunov, and Scialom}}}
+\bibcite{wang2026training}{{43}{2025{a}}{{Wang et~al.}}{{Wang, Deng, Wei, Zhang, Wang, Sun, Zhang, Liu, Xie, and Zhang}}}
+\bibcite{SNM}{{44}{2022{a}}{{Wang et~al.}}{{Wang, Zhang, Chen, and Qu}}}
+\bibcite{wang2022signed}{{45}{2022{b}}{{Wang et~al.}}{{Wang, Zhang, Chen, and Qu}}}
+\bibcite{wang2022efficient}{{46}{2022{c}}{{Wang et~al.}}{{Wang, Gu, Goh, Zhou, and Luo}}}
+\bibcite{wang2022towards}{{47}{2022{d}}{{Wang et~al.}}{{Wang, Lian, Zhang, Cui, Yan, and Tang}}}
+\bibcite{MST}{{48}{2023}{{Wang et~al.}}{{Wang, Fang, Cao, Zhang, Wang, and Xu}}}
+\bibcite{wang2025adaptive}{{49}{2025{b}}{{Wang et~al.}}{{Wang, Fang, Cao, Ren, and Xu}}}
+\bibcite{xing2024spikellm}{{50}{2024}{{Xing et~al.}}{{Xing, Gao, Zhang, Clifton, Xiao, Du, Li, and Zhang}}}
+\bibcite{spikellm}{{51}{2025}{{Xing et~al.}}{{Xing, Gao, Zhang, Clifton, Xiao, Du, Li, and Zhang}}}
+\bibcite{qwen3}{{52}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang, Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang, Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang, Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su, Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu}}}
+\bibcite{you2024spikezip}{{53}{2024}{{You et~al.}}{{You, Xu, Nie, Deng, Guo, Wang, and He}}}
+\bibcite{zhang2022opt}{{54}{2022}{{Zhang et~al.}}{{Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan, Diab, Li, Lin, et~al.}}}
+\bibcite{zhu2024osr}{{55}{2024}{{Zhu et~al.}}{{Zhu, Ding, Huang, Xie, and Yu}}}
+\newlabel{sec:hw_details}{{A}{10}{}{appendix.A}{}}
+\newlabel{subsec:spike-gen-via-fp16-binary-parsing}{{A.1}{10}{}{subsection.A.1}{}}
+\newlabel{fig:spikes2fp16}{{2}{10}{Parsing the FP16 representation of 1.4 into spikes with D=T=3. The first inter-timestep emits the implicit 1 concatenated with the leading 2 mantissa bits at threshold $\theta = (-1)^{S} \times 2^{E-15-(D-1)}$; the second uses the LOD to locate the first 1 in the remaining 8 bits, reads D bits from that position as the spike value, and shifts the threshold accordingly. $^{[1]}$ The number of amplifications is not strictly one. It equals the bit-offset of the next leading 1 from the end of the current $T$-bit group.\relax }{figure.caption.6}{}}
+\newlabel{fig:calc}{{3}{10}{Spike-driven FP16 multiplication. Sign, exponent, and mantissa of $x$ and $w$ are processed in parallel: \textbf {(a)} $S_o = S_x \oplus S_w$ via XOR; \textbf {(b)} $E_o = E_x + E_w - \text {bias}$ via a 5-bit adder and 6-bit subtractor; \textbf {(c)} the mantissa $F_x$ is decomposed into $T$ spikes $\{s_t\}$ with traces $\mathrm {Tr}_t = 1+(t-1)D$; \textbf {(d)} each partial product $F_{o}|_t = s_t \times F_w$ is computed by a Conditional Shift-add Module of MUXes and an adder tree, replacing the $11\times 11$ multiplier array; \textbf {(e)} partial products are trace-aligned via right shifts and summed to form $F_o$, truncated to 11 bits.\relax }{figure.caption.7}{}}
+\citation{energy}
+\citation{energy_scale}
+\newlabel{eq:mantissa_product}{{14}{11}{}{equation.A.14}{}}
+\newlabel{eq:shift_add}{{15}{11}{}{equation.A.15}{}}
+\newlabel{eq:temporal_accum}{{16}{11}{}{equation.A.16}{}}
+\newlabel{sec:error}{{B}{11}{}{appendix.B}{}}
+\newlabel{sec:rmpa_example}{{C}{11}{}{appendix.C}{}}
+\newlabel{sec:energy}{{D}{11}{}{appendix.D}{}}
+\newlabel{tab:energy_operation}{{4}{11}{Energy Consumption of Common Hardware Operations\relax }{table.caption.8}{}}
+\newlabel{tab:power_consumption}{{5}{12}{Total Energy Consumption and Energy Ratio Relative to FP32 for Different $(T,\,D)$ Configurations (Unit: pJ)\relax }{table.caption.10}{}}
+\newlabel{tab:power_consumption_fp16}{{6}{12}{Total Energy Consumption and Energy Ratio for Different $(T,\,D)$ Configurations (Unit: pJ)\relax }{table.caption.11}{}}
+\newlabel{tab:data_transmission}{{7}{13}{Bit-transmission Cost Between Layers Under Different Exponent Bit Widths and Parameter Configurations\relax }{table.caption.12}{}}
+\newlabel{sec:111}{{E}{13}{Energy Estimation Basis}{appendix.E}{}}
+\newlabel{fig:111}{{4}{13}{A special case for input spikes equals "\texttt {111}"\relax }{figure.caption.13}{}}
+\citation{qwen3}
+\citation{llama2}
+\newlabel{sec:query_ablation}{{G}{14}{Energy Estimation Basis}{appendix.G}{}}
+\newlabel{overall_imagenet}{{H}{14}{Energy Estimation Basis}{appendix.H}{}}
+\newlabel{overall_cifars}{{I}{14}{Energy Estimation Basis}{appendix.I}{}}
+\newlabel{fig:cifar}{{5}{14}{Test accuracy of ViT-S on CIFAR-10 (left) and CIFAR-100 (right) under different settings of $T$ and $D$.\relax }{figure.caption.16}{}}
+\newlabel{overall_mmlu}{{J}{14}{Energy Estimation Basis}{appendix.J}{}}
+\newlabel{fig:mmlu}{{6}{14}{Conversion results on MMLU for different models\relax }{figure.caption.17}{}}
+\newlabel{tab:query}{{8}{15}{Experiments on ViT models under different $(T,D)$ settings. \texttt {q\_include} denotes the variant that also converts the query ($q$) into spikes (in addition to $k$ and $v$), while \texttt {Default} converts only $k$ and $v$.\relax }{table.caption.14}{}}
+\newlabel{tab:appendix_imagenet}{{9}{16}{Accuracy (\%) on ImageNet-1K Dataset under Different $T$ and $D$ Settings\relax }{table.caption.15}{}}
+\newlabel{overall_llama}{{K}{17}{Energy Estimation Basis}{appendix.K}{}}
+\newlabel{tab:appendix_llama}{{10}{18}{Accuracy (\%) of LLaMA2-7B and LLaMA2-13B on NLP Tasks under Different $T$ and $D$ Settings\relax }{table.caption.18}{}}
+\citation{liu2020birealnet,qin2020binary}
+\newlabel{overall_qwen3}{{L}{19}{Energy Estimation Basis}{appendix.L}{}}
+\newlabel{sec:fp8_int4}{{M}{19}{Energy Estimation Basis}{appendix.M}{}}
+\newlabel{tab:appendix_qwen3_mmlu}{{11}{20}{MMLU Accuracy (\%) of Qwen3 Series Models under Different $T$ and $D$ Settings\relax }{table.caption.19}{}}
+\newlabel{tab:fp8_prime}{{12}{20}{Energy and bit-transmission cost of FP8 format after PRIME conversion.\relax }{table.caption.20}{}}
+\newlabel{tab:qwen3_fp8_mmlu}{{13}{20}{MMLU accuracy of Qwen3-0.6B-FP8 before and after PRIME conversion.\relax }{table.caption.21}{}}
+\newlabel{tab:int4_prime}{{14}{20}{Energy and bit-transmission cost of INT4 format after PRIME conversion.\relax }{table.caption.22}{}}
+\newlabel{tab:flatquant_prime_llama2}{{15}{20}{Accuracy comparison of FlatQuant W4A4 and further PRIME conversion on LLaMA2-7B.\relax }{table.caption.23}{}}
+\gdef \@abspage@last{20}

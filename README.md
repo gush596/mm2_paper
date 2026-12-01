@@ -74,6 +74,11 @@ pdflatex *_main.tex
 - 附录新增小节标题：**A. Hardware-efficient Inference: Details**（"Hardware-efficient Inference" 为原词移位 + "Details" 新增）。
 - 附录 *Proof of Proposition 1*、*RMPA Example* 两节标题保留（橙色），内容替换为移位说明。
 
+### 7. 附录 Table 5/6 合并（2026-12-01）
+- 原 Table 5（能耗 + SNN/FP32 比率）与 Table 6（能耗 + SNN/FP16 比率，能耗栅格与表 5 重复）合并为一个表：能耗栅格保留一份，两个比率块合成一张表（行组 SNN/FP32 与 SNN/FP16）。
+- 标注：标题中 "and FP16" 蓝色新增；FP16 比率块整体橙色（从原表 6 移入）；表题下橙色斜体移位说明；原表 6 的重复能耗栅格随表删除。
+- 附录后续表格编号自动顺移（原 Table 7 → Table 6 等），正文均用 `\ref` 无硬编码编号。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
