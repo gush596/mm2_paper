@@ -79,6 +79,11 @@ pdflatex *_main.tex
 - 标注：标题中 "and FP16" 蓝色新增；FP16 比率块整体橙色（从原表 6 移入）；表题下橙色斜体移位说明；原表 6 的重复能耗栅格随表删除。
 - 附录后续表格编号自动顺移（原 Table 7 → Table 6 等），正文均用 `\ref` 无硬编码编号。
 
+### 8. 3.4 末尾衔接 + 删除空附录（2026-12-01）
+- 3.4 结尾在结论句后新增（蓝色）与 ANN 的比例句（沿用摘要写法）：At $T = 2$ and $D = 3$, compared with the ANN, the proposed implementation incurs only 40.6\% of the FP32 bit-transmission cost (81.3\% of FP16) and 10.5\% of the FP32 multiplication energy consumption (35.5\% of FP16)；再接"具体见附录"句（指向附录 A/B）。
+- 删除两个只剩移位说明的空附录节：*Proof of Proposition*、*RMPA Example*（不再占用目录/书签与章节号；后续附录自动重编号，正文均用 `\ref`）。
+- 顺带修正：正文移位说明与 \deleted 句中原先用 `\ref{sec:error}` / `\ref{sec:rmpa_example}` 指向这些空壳，渲染出的字母（B/C）与上一版（ICLR）实际位置（A/B）不符；现改为上一版的真实编号（Proof = Appendix A，RMPA Example = Appendix B）。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：

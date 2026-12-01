@@ -63,14 +63,6 @@ F_o = F_{o}|_1 + \sum_{t=2}^{T} F_{o}|_t \gg (\mathrm{Tr}_t - 1).
 \end{movedblock}
 \moved{The right shift $\gg (\mathrm{Tr}_t - 1)$ aligns the $t$-th partial product to the correct bit position relative to the first partial product, and the final sum is truncated to the first 11 bits to produce the output mantissa.}
 
-\section{Proof of Proposition~\ref{prop:rmpa-mtn-error-bound}}
-\label{sec:error}
-\movednote{The detailed derivation is moved to Section~\ref{sec:error-analysis} of the main text.}
-
-\section{RMPA Example}
-\label{sec:rmpa_example}
-\movednote{The example is moved to Section~\ref{sec:method-ic} of the main text.}
-
 \section{Energy Consumption Analysis\label{sec:energy}}
 
 The energy savings achieved by ANN-to-SNN conversion stem from two primary sources: (1) replacing floating-point multiplication with lightweight addition operations, and (2) reducing bit-transmission cost between layers through the proposed spike encoding scheme. This section provides a detailed quantitative analysis of both aspects.
