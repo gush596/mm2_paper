@@ -1,20 +1,23 @@
-# mm2_paper_icml — ICML 版本转换说明
+# mm2_paper — ICLR 投稿版 + ICML 修改版
 
-本文件夹是将 `https://github.com/gush596/mm2_paper`（ICLR 投稿版）转换得到的 **ICML 版本**。
-所有修改均在正文中用颜色清晰标注，并在此文件中给出完整修改清单。
+本仓库包含论文的两个版本，已拆分到独立文件夹（各自自包含、可独立编译）：
+
+- `iclr/`：ICLR 投稿版（含 `iclr2027_conference` 样式、`iclr_aiused.tex` 等）。
+- `icml/`：ICML 修改版（所有修改均在正文中用颜色标注，修改清单见下文）。
+- 共享资源（`math_commands.tex`、`reference.bib`、通用样式、`Figs_new/`）在两个文件夹中各存一份，互不影响。
 
 ## 编译方法
 
 ```bash
-cd mm2_paper_icml
-pdflatex icml_main.tex
-bibtex   icml_main.tex
-pdflatex icml_main.tex
-pdflatex icml_main.tex
+cd icml          # 或 cd iclr
+pdflatex *_main.tex
+bibtex   *_main.tex
+pdflatex *_main.tex
+pdflatex *_main.tex
 ```
 
 - 样式文件：ICML 2026 官方样式包（`icml2026.sty` / `icml2026.bst`，来源 `https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip`）。
-- 主文件：`icml_main.tex`，章节文件：`icml_intro.tex`、`icml_relatedworks.tex`、`icml_method.tex`、`icml_experiments.tex`、`icml_conclusion.tex`、`icml_appendix.tex`。
+- 主文件：`icml/icml_main.tex`，章节文件：`icml_intro.tex`、`icml_relatedworks.tex`、`icml_method.tex`、`icml_experiments.tex`、`icml_conclusion.tex`、`icml_appendix.tex`（均位于 `icml/`）。
 
 ## 颜色标注图例（与正文首页图例一致）
 
@@ -56,8 +59,10 @@ pdflatex icml_main.tex
   - 红色删除：原 "The full proof is given in Appendix..." 句，替换为蓝色新增的指向 3.3 节的句子。
 - Proposition 1 命题保留在 3.2 节原位置（未改）。
 
-### 5. 硬件部分大幅简化、主要内容放附录（对应要求："将硬件部分进行大幅简化，主要内容放在附录"）
-- 正文 3.4 节只保留：FP16 数据表示式、首周期隐含 1 发放、LOD 定位首 1、"免去 subtract-compare-update" 的结论句、`T ≤ 2` 并行性结论句、能耗节省结论句（均为原文保留，黑色）。
+### 5. 硬件部分大幅简化、主要内容放附录（对应要求："将硬件部分进行大幅简化，主要内容放在附录"；2026-12-01 进一步调整）
+- 正文 3.4 节只保留：FP16 数据表示式 Eq.(13) 及其字段定义句，随后直接接蓝色新增的**证明段**与结论句。
+- 蓝色新增（2026-12-01）：证明式 (3) 中的 `p = E-15`、式 (8) 中的 `s_i = M_{i-1}`——依次证明 `s_1 = 1`（隐含前导 1）、`s_2 = M_1`，略去其余 `i` 的计算过程，得 `s_i = M_{i-1}`；结论句为：PRIME 既可应用于神经拟态芯片，也可在当前主流二进制芯片上高效实现，具体实现与功耗估计见附录 A（`sec:hw_details`）与附录 D（`sec:energy`）。
+- 2026-12-01 删除（直接删除，不再保留红色删除线）：首周期隐含 1 发放、LOD 定位首 1、"免去 subtract-compare-update"、`T ≤ 2` 并行性、能耗节省等摘要段落；相关细节本就在附录 A/D 中。
 - **移位到附录 A "Hardware-efficient Inference: Details"**（橙色）：
   - Spike Generation via Direct FP16 Binary Parsing 全部细节（阈值 `θ_k = (-1)^S × 2^{E-15-k}`、D 位并发发射、进位/舍入、硬件读窗扩展，图 `figuers_1.pdf`）；
   - Efficient Multiplication Under Spike Traces 全部细节（符号/指数处理、尾数分解式 Eq.(mantissa product)、移位加 Eq.(shift-add)、跨时间步对齐累加 Eq.(temporal accumulation)，图 `figuers_2.pdf`）。
