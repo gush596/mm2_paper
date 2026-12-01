@@ -40,13 +40,7 @@ channel only when $i$ matches this nearest threshold and $\mathbf{m}^\ell[t]$ li
 outside the dead zone $(\lambda_{2n}, \lambda_n)$. Under rate coding, the 
 quantization error between the ANN activation and the SNN output arises 
 from the residual membrane potential that remains below the firing 
-threshold. \added{That is, the membrane potential accumulates the input signal $\mathbf{I}^\ell$ in each timestep, and the residual membrane potential below the threshold cannot generate the corresponding spikes. The quantization error between the ANN activation $\mathbf{I}^\ell$ and the SNN neuron output is expressed as}
-\begin{addedblock}
-\begin{equation}
-\varepsilon  = {\mathbf{I}^\ell} - \frac{1}{T}\sum\limits_{t = 1}^T {{\mathbf{X}^\ell}[t]}.
-\end{equation}
-\end{addedblock}
-\added{The detailed error analysis is given in Section~\ref{sec:error-analysis}.}
+threshold. 
 Existing methods mitigate this error by increasing the number 
 of timesteps or thresholds, both of which incur additional memory, 
 computation, and energy overhead, thereby impeding edge deployment. To 
@@ -74,7 +68,7 @@ time-step iterations or a large number of thresholds.
 The dynamics of the integration coding-based MTN are illustrated in Figure~\ref{Integral_Coding}. Conventional rate coding-based neurons accumulate input current at every timestep, whereas the integration coding-based MTN receives input only once, so the input current $\mathbf{I}^\ell$ directly initializes the membrane potential $m^\ell = \mathbf{I}^\ell$.
 Afterwards, the neuron identifies the largest 
 threshold that triggers spike emission, aligned with the binary structure of floating-point numbers 
-(\added{the detailed description is in Appendix}~\ref{sec:hw_details}\deleted{ (the detailed description is in  Subsection}~\ref{subsec:spike-gen-via-fp16-binary-parsing}\deleted{)}). At the beginning, the base threshold $\theta^\ell$ is set and followed by a soft reset according to Eq.~\eqref{eqa:thres}:
+(\added{the detailed description is in Appendix}~\ref{sec:hw_details}\deleted{ (the detailed description is in  Subsection}~\ref{subsec:spike-gen-via-fp16-binary-parsing}\deleted{)}). At the beginning, the base threshold $\theta^\ell$ is set and followed by a soft reset according to Eq.~\eqref{eqa:reset}:
 \begin{equation}
 \label{eqa:thres}
 \theta^\ell = 2^p \text{ where } p = \max\{p \mid 2^p \leq \mathbf{m}^\ell,\ p \in \mathbb{Z}\},
@@ -84,6 +78,7 @@ threshold that triggers spike emission, aligned with the binary structure of flo
 \added{\quad\mathbf{m}_{rest}^\ell =\mathbf{m}^\ell - \mathbf{S}_i^\ell \theta^\ell}
 \end{equation}
 \begin{equation}
+\label{eqa:rmpa}
 \added{\quad\mathbf{V}^\ell =2\mathbf{m}_{rest}^\ell=\mathbf{m}_{rest}^\ell+\mathbf{m}_{rest}^\ell,}
 \end{equation}
 \added{Depending on the hardware form, this doubling can be implemented either by adding the membrane potential to itself or by multiplying it by 2.}
@@ -93,7 +88,7 @@ threshold that triggers spike emission, aligned with the binary structure of flo
 where $i$ indicates the loop index of RMPA.
 In each subsequent iteration, $\mathbf{m}^\ell$ is set to the post-reset membrane potential $\mathbf{V}^\ell$.
 
-The RMPA-based MTN iteratively generates sub-threshold spikes from the residual membrane potential, progressively reducing the quantization error. Each spike generation requires only a bit-shift and a single comparison against the base threshold $\theta ^\ell$, eliminating storing a large number of thresholds. Formally, the firing rule is defined as Eq.~\eqref{eqa:reset}:
+The RMPA-based MTN iteratively generates sub-threshold spikes from the residual membrane potential, progressively reducing the quantization error. Each spike generation requires only a bit-shift and a single comparison against the base threshold $\theta ^\ell$, eliminating storing a large number of thresholds. Formally, the firing rule is defined as Eq.~\eqref{eqa:spike}:
 \begin{equation}
 \deleted{
 \label{eqa:spike}
@@ -252,7 +247,9 @@ A normalized FP16 floating-point number is represented as:
 \begin{equation}
     x_{\textbf{10}} = (-1)^{S} \times 2^{E-15} \times \left(1 + \sum_{j=1}^{10} M_j \times 2^{-j}\right),
 \end{equation}
-where $S$ is the 1-bit sign, $E$ is the 5-bit exponent ($1 \leq E \leq 30$), and $M_1 M_2 \cdots M_{10}$ is the 10-bit mantissa with an implicit leading 1. 
+where $S$ is the 1-bit sign, $E$ is the 5-bit exponent ($0 \leq E \leq 31$), and $M_1 M_2 \cdots M_{10}$ is the 10-bit mantissa with an implicit leading 1. 
+
+
 In the first cycle, the implicit leading 1 of the FP16 representation is directly emitted as the first spike, and the sign bit $S$ together with the exponent $E$ determines the corresponding threshold $\theta_1 = (-1)^{S} \times 2^{E-15}$. Starting from the second cycle, the position of the first 1 in the remaining mantissa is located using a leading-one detector (LOD), a well-established combinatorial logic module in digital circuit design. Unlike the traditional ANN-to-SNN approaches that require the full subtract-compare-conditional updates, this method simplifies each cycle to LOD lookups followed by a bit-clear operation, significantly reducing computational cost. \movednote{(The detailed description of spike generation, including the threshold $\theta_k = (-1)^{S} \times 2^{E-15-k}$, multi-bit spike emission with $D > 1$, the carry operation and the parallelism of $T \leq 2$, is moved to Appendix~\ref{subsec:spike-gen-via-fp16-binary-parsing}.)}
 
 The spike generation mechanism described above decomposes an FP16 value into a sequence of weighted spikes over $T$ inter-timesteps. We now show how this decomposition naturally induces a hardware-efficient multiplication scheme: instead of performing a full $11 \times 11$-bit mantissa multiplication, the product $x \times w$ is computed incrementally through spike-driven conditional shift-add operations across timesteps. \movednote{(The detailed description of the sign and exponent processing, the mantissa decomposition, and the trace-aligned temporal accumulation is moved to Appendix~\ref{sec:hw_details}, and the multiplication example with $T=2$ and $D=3$ is shown in Figure~\ref{fig:calc}.)} \deleted{This temporal accumulation directly mirrors the dynamics of synaptic integration in SNNs: each incoming spike $s_t$ triggers a weighted response $F_{o}|_t$, and the trace $\mathrm{Tr}_t$ governs the temporal decay (realized here as a right shift) before the responses are accumulated at the output neuron.}
