@@ -655,33 +655,18 @@ Underfull \hbox (badness 1354) in paragraph at lines 92--97
  []
 
 
-Underfull \hbox (badness 1603) in paragraph at lines 92--97
-\T1/ptm/m/n/9 de-coded di-rectly from the bit-level rep-re-sen-ta-tion
+Underfull \hbox (badness 1571) in paragraph at lines 92--97
+\T1/ptm/m/n/9 bit-shift and ac-cu-mu-la-tion op-er-a-tions, as well as
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 92--97
-\T1/ptm/m/n/9 be ap-plied on neu-ro-mor-phic chips and can also
+Underfull \hbox (badness 4084) in paragraph at lines 92--97
+\T1/ptm/m/n/9 PRIME can be ap-plied on neu-ro-mor-phic chips
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 92--97
-\T1/ptm/m/n/9 be ef-fi-ciently im-ple-mented on cur-rent main-stream
- []
-
-
-Underfull \hbox (badness 3701) in paragraph at lines 92--97
-\T1/ptm/m/n/9 com-pet-i-tive per-for-mance across both vi-sion and
- []
-
-
-Underfull \hbox (badness 1028) in paragraph at lines 92--97
-\T1/ptm/m/n/9 bit-transmission cost (81.3% of FP16) and 10.5%
- []
-
-
-Underfull \hbox (badness 4940) in paragraph at lines 92--97
-\T1/ptm/m/n/9 of the FP32 mul-ti-pli-ca-tion en-ergy con-sump-tion
+Underfull \hbox (badness 2680) in paragraph at lines 92--97
+\T1/ptm/m/n/9 we achieve com-pet-i-tive per-for-mance across both
  []
 
 
@@ -728,11 +713,7 @@ OT1/cmr/m/n/9 ]\OML/cmm/m/it/9 ; i\OT1/cmr/m/n/9 ) = []
 
 File: Figs_new/01-neuron.pdf Graphic file (type pdf)
 <use Figs_new/01-neuron.pdf>
-
-Underfull \vbox (badness 7344) has occurred while \output is active []
-
- [3]
-[4]) (icml_experiments [5]
+[3] [4]) (icml_experiments [5]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
@@ -888,4 +869,4 @@ Underfull \hbox (badness 1803) in paragraph at lines 570--571
 Package rerunfilecheck Info: File `icml_main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on icml_main.xdv (19 pages, 204620 bytes).
+Output written on icml_main.xdv (19 pages, 205448 bytes).

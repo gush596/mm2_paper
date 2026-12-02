@@ -4,7 +4,7 @@ In this section, we propose the \textbf{P}otential-\textbf{R}esidual \textbf{I}n
 
 At the encoding level, PRIME introduces Integration Coding together with its companion Residual Membrane Potential Amplification (RMPA) mechanism, which progressively doubles the residual membrane potential so that MTNs deterministically recover previously unencoded information, achieving rapid convergence toward the corresponding ANN activation values.
 
-At the inference level, PRIME co-designs spike generation and multiplication around the \deleted{bit-level structure of FP16 operands}\added{bit-level representation of data}: \deleted{Direct FP16 Binary Parsing maps the sign, exponent, and mantissa fields directly to thresholds and spikes via a leading-one detector, while spike-driven multiplication reduces the mantissa product to trace-aligned shift-add operations, eliminating the usage of multipliers.}\added{this eliminates the usage of multipliers, and the detailed design is given in Appendix~\ref{sec:hw_details}. Other data formats such as FP8 and INT4 are also supported (Appendix~\ref{sec:fp8_int4}).}
+At the inference level, PRIME co-designs spike generation and multiplication around the \deleted{bit-level structure of FP16 operands}\added{bit-level representation of data}: \deleted{Direct FP16 Binary Parsing maps the sign, exponent, and mantissa fields directly to thresholds and spikes via a leading-one detector, while spike-driven multiplication reduces the mantissa product to trace-aligned shift-add operations, eliminating the usage of multipliers.}\added{this greatly improves the inference efficiency on current mainstream binary hardware architectures and reduces power consumption.}
 
 \subsection{Preliminary}
 \label{sec:pre}
@@ -250,7 +250,7 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 \label{sec:hw}
 \movednote{This subsection is greatly simplified compared with the previous version; the detailed implementation, figures, and derivations are moved to Appendix~\ref{sec:hw_details}.}
 
-Here we describe how the spike generation process is  bound to the binary representation of FP16 data, eliminating conventional membrane potential computation. The key is that each field of the FP16 format: sign, exponent, and mantissa can be mapped to the threshold and the spike corresponding to Eq.~\eqref{eqa:thres} and ~\eqref{eqa:spike}, enabling a purely read-based spike emission mechanism.
+\deleted{Here we describe how the spike generation process is  bound to the binary representation of FP16 data, eliminating conventional membrane potential computation.}\added{Our method adapts well to binary data storage formats; here we focus on the FP16 version, and support for more formats is given in Appendix~\ref{sec:fp8_int4}.} The key is that each field of the FP16 format: sign, exponent, and mantissa can be mapped to the threshold and the spike corresponding to Eq.~\eqref{eqa:thres} and ~\eqref{eqa:spike}, enabling a purely read-based spike emission mechanism.
 
 A normalized FP16 floating-point number is represented as:
 \begin{equation}
