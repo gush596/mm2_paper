@@ -4,7 +4,7 @@ In this section, we propose the \textbf{P}otential-\textbf{R}esidual \textbf{I}n
 
 At the encoding level, PRIME introduces Integration Coding together with its companion Residual Membrane Potential Amplification (RMPA) mechanism, which progressively doubles the residual membrane potential so that MTNs deterministically recover previously unencoded information, achieving rapid convergence toward the corresponding ANN activation values.
 
-At the inference level, PRIME co-designs spike generation and multiplication around the \deleted{bit-level structure of FP16 operands}\added{bit-level representation of data}: \deleted{Direct FP16 Binary Parsing maps the sign, exponent, and mantissa fields directly to thresholds and spikes via a leading-one detector, while spike-driven multiplication reduces the mantissa product to trace-aligned shift-add operations, eliminating the usage of multipliers.}\added{this greatly improves the inference efficiency on current mainstream binary hardware architectures and reduces power consumption.}
+At the inference level, PRIME co-designs spike generation and multiplication around the \deleted{bit-level structure of FP16 operands}\added{bit-level representation of data}\deleted{:}\added{, which} \deleted{Direct FP16 Binary Parsing maps the sign, exponent, and mantissa fields directly to thresholds and spikes via a leading-one detector, while spike-driven multiplication reduces the mantissa product to trace-aligned shift-add operations, eliminating the usage of multipliers.}\added{greatly improves the inference efficiency on current mainstream binary hardware architectures and reduces power consumption.}
 
 \subsection{Preliminary}
 \label{sec:pre}
