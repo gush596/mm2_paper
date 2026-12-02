@@ -655,23 +655,33 @@ Underfull \hbox (badness 1354) in paragraph at lines 92--97
  []
 
 
-Underfull \hbox (badness 1571) in paragraph at lines 92--97
-\T1/ptm/m/n/9 bit-shift and ac-cu-mu-la-tion op-er-a-tions, as well as
+Underfull \hbox (badness 10000) in paragraph at lines 92--97
+|   []   |   [][][]\T1/ptm/m/n/9 Complementarily, spikes
  []
 
 
-Underfull \hbox (badness 4084) in paragraph at lines 92--97
-\T1/ptm/m/n/9 PRIME can be ap-plied on neu-ro-mor-phic chips
+Underfull \hbox (badness 2600) in paragraph at lines 92--97
+\T1/ptm/m/n/9 can also be di-rectly en-coded from the bit-level
  []
 
 
-Underfull \hbox (badness 2680) in paragraph at lines 92--97
-\T1/ptm/m/n/9 we achieve com-pet-i-tive per-for-mance across both
+Underfull \hbox (badness 2726) in paragraph at lines 92--97
+\T1/ptm/m/n/9 lightweight bit-shift and ac-cu-mu-la-tion op-er-a-tions,
  []
 
 
-Underfull \hbox (badness 1248) in paragraph at lines 92--97
-\T1/ptm/m/n/9 con-ver-sion, bridg-ing the gap be-tween al-go-rith-mic
+Underfull \hbox (badness 1210) in paragraph at lines 92--97
+\T1/ptm/m/n/9 frame-work es-tab-lishes a new de-sign prin-ci-ple for
+ []
+
+
+Underfull \hbox (badness 6758) in paragraph at lines 92--97
+\T1/ptm/m/n/9 ef-fi-cient ANN-to-SNN con-ver-sion, bridg-ing the
+ []
+
+
+Underfull \hbox (badness 1789) in paragraph at lines 92--97
+\T1/ptm/m/n/9 gap be-tween al-go-rith-mic ef-fi-ciency and hard-ware
  []
 
 (icml_intro
@@ -869,4 +879,4 @@ Underfull \hbox (badness 1803) in paragraph at lines 570--571
 Package rerunfilecheck Info: File `icml_main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on icml_main.xdv (19 pages, 205448 bytes).
+Output written on icml_main.xdv (19 pages, 206980 bytes).
