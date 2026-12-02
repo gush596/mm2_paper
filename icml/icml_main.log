@@ -584,17 +584,16 @@ Underfull \hbox (badness 1259) in paragraph at lines 92--98
 ur-rent spik-ing
  []
 
+
+Underfull \hbox (badness 1354) in paragraph at lines 92--98
+\T1/ptm/m/n/9 re-plac-ing mul-ti-pli-ca-tions with lightweight bit-shift
+ []
+
 (icml_intro
 Missing character: There is no — ("2014) in font ptmr8t!
 
 Underfull \hbox (badness 2726) in paragraph at lines 7--9
 [][]|   []   |   []   |   []   |   []   |   []   |   []   |   []   |   []
- []
-
-
-Underfull \hbox (badness 1308) in paragraph at lines 10--13
-\T1/ptm/m/n/9 pli-fies resid-ual mem-brane po-ten-tial per step, en-abling near
--
  []
 
 [1
@@ -743,11 +742,7 @@ File: Figs_new/cifar_accuracy.pdf Graphic file (type pdf)
 <use Figs_new/cifar_accuracy.pdf>
 File: Figs_new/mmlu_comparison.pdf Graphic file (type pdf)
 <use Figs_new/mmlu_comparison.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [14]
-[15] [16]
+ [14] [15] [16]
 Underfull \hbox (badness 1226) in paragraph at lines 471--472
 []\T1/ptm/m/n/9 This sec-tion presents com-pre-hen-sive ex-per-i-men-tal re-sul
 ts of
@@ -780,4 +775,4 @@ Underfull \hbox (badness 1803) in paragraph at lines 570--571
 Package rerunfilecheck Info: File `icml_main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on icml_main.xdv (20 pages, 205912 bytes).
+Output written on icml_main.xdv (20 pages, 203764 bytes).
