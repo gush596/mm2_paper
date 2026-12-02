@@ -86,7 +86,7 @@ threshold that triggers spike emission, aligned with the binary structure of flo
 \deleted{\quad\mathbf{V}^\ell = \mathbf{m}^\ell - \frac{\mathbf{S}_i^\ell \theta^\ell}{2^{i-1}},}
 \end{equation}
 where $i$ indicates the loop index of RMPA.
-In each subsequent iteration, $\mathbf{m}^\ell$ is set to the \deleted{post-reset membrane potential}\added{amplified residual} $\mathbf{V}^\ell$.
+In each subsequent iteration, $\mathbf{m}^\ell$ is set to the \deleted{post-reset membrane potential}\added{amplified residual membrane potential} $\mathbf{V}^\ell$.
 
 The RMPA-based MTN iteratively generates sub-threshold spikes from the residual membrane potential, progressively reducing the quantization error. Each spike generation requires only a bit-shift and a single comparison against the base threshold $\theta ^\ell$, eliminating storing a large number of thresholds. Formally, the firing rule is defined as Eq.~\eqref{eqa:spike}:
 \begin{equation}
