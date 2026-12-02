@@ -579,14 +579,114 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 Package hyperref Warning: Ignoring empty anchor on input line 83.
 
 
-Underfull \hbox (badness 1259) in paragraph at lines 92--98
-\T1/ptm/m/n/9 a \T1/ptm/b/n/9 training-free \T1/ptm/m/n/9 multi-threshold con-c
-ur-rent spik-ing
+Underfull \hbox (badness 3168) in paragraph at lines 92--97
+[]\T1/ptm/m/n/9 By ac-cu-mu-lat-ing spikes over mul-ti-ple timesteps,
  []
 
 
-Underfull \hbox (badness 1354) in paragraph at lines 92--98
-\T1/ptm/m/n/9 re-plac-ing mul-ti-pli-ca-tions with lightweight bit-shift
+Underfull \hbox (badness 1082) in paragraph at lines 92--97
+\T1/ptm/m/n/9 of an ANN, a prin-ci-ple that un-der-pins nu-mer-ous
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 92--97
+\T1/ptm/m/n/9 con-verted SNNs typ-i-cally in-cur loss in ac-cu-racy
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 92--97
+\T1/ptm/m/n/9 com-pared to the orig-i-nal ANN. Ex-ist-ing meth-ods
+ []
+
+
+Underfull \hbox (badness 2012) in paragraph at lines 92--97
+\T1/ptm/m/n/9 more com-plex neu-ronal dy-nam-ics to re-duce this
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 92--97
+\T1/ptm/m/n/9 degra-da-tion. To ad-dress this is-sue, we pro-pose
+ []
+
+
+Underfull \hbox (badness 2150) in paragraph at lines 92--97
+\T1/ptm/b/n/9 PRIME \T1/ptm/m/n/9 ($[]$otential-$[]$esidual $[]$ntegration for 
+$[]$ulti-
+ []
+
+
+Underfull \hbox (badness 3536) in paragraph at lines 92--97
+\T1/ptm/m/n/9 con-cur-rent spik-ing neu-ron frame-work re-designed
+ []
+
+
+Underfull \hbox (badness 1460) in paragraph at lines 92--97
+\T1/ptm/m/n/9 Mem-brane Po-ten-tial Am-pli-fi-ca-tion (RMPA) mech-
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 92--97
+\T1/ptm/m/n/9 of spikes to carry sub-stan-tially more in-for-ma-tion,
+ []
+
+
+Underfull \hbox (badness 1014) in paragraph at lines 92--97
+\T1/ptm/m/n/9 achiev-ing near-lossless con-ver-sion with as few as
+ []
+
+
+Underfull \hbox (badness 1009) in paragraph at lines 92--97
+|   []   |   []   |   []   |   []   |   []   |   []
+ []
+
+
+Underfull \hbox (badness 4316) in paragraph at lines 92--97
+|   []   |   []   |   []   |   []   |   []
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 92--97
+|   []   |   []   |   []   |   []
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 92--97
+|   []   |   []   |   []   |   []   |   []
+ []
+
+
+Underfull \hbox (badness 1603) in paragraph at lines 92--97
+\T1/ptm/m/n/9 de-coded di-rectly from the bit-level rep-re-sen-ta-tion
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 92--97
+\T1/ptm/m/n/9 be ap-plied on neu-ro-mor-phic chips and can also
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 92--97
+\T1/ptm/m/n/9 be ef-fi-ciently im-ple-mented on cur-rent main-stream
+ []
+
+
+Underfull \hbox (badness 3701) in paragraph at lines 92--97
+\T1/ptm/m/n/9 com-pet-i-tive per-for-mance across both vi-sion and
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 92--97
+\T1/ptm/m/n/9 bit-transmission cost (81.3% of FP16) and 10.5%
+ []
+
+
+Underfull \hbox (badness 4940) in paragraph at lines 92--97
+\T1/ptm/m/n/9 of the FP32 mul-ti-pli-ca-tion en-ergy con-sump-tion
+ []
+
+
+Underfull \hbox (badness 1248) in paragraph at lines 92--97
+\T1/ptm/m/n/9 con-ver-sion, bridg-ing the gap be-tween al-go-rith-mic
  []
 
 (icml_intro
@@ -608,9 +708,13 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )) (icml_relatedworks
 Missing character: There is no — ("2014) in font ptmr8t!
 ) (icml_method
-Underfull \hbox (badness 1552) in paragraph at lines 7--8
-[]|   []   |   []   |   []   |   []   |   []   |   []   |   []   |   []   |   [
-]
+Underfull \hbox (badness 3118) in paragraph at lines 7--8
+|   []   |   []   |   []   |   []   |   []   |   []   |   []   |   []
+ []
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 7--8
+|   []   |   []   |   []   |   []   |   []   |   []   |   []
  []
 
 
@@ -624,23 +728,28 @@ OT1/cmr/m/n/9 ]\OML/cmm/m/it/9 ; i\OT1/cmr/m/n/9 ) = []
 
 File: Figs_new/01-neuron.pdf Graphic file (type pdf)
 <use Figs_new/01-neuron.pdf>
-[3] [4]) (icml_experiments [5]
+
+Underfull \vbox (badness 7344) has occurred while \output is active []
+
+ [3]
+[4]) (icml_experiments [5]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 24
 4.
- (t1pcr.fd
+
+(t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-) (icml_conclusion
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
-[7]) (icml_main.bbl
+) (icml_conclusion) (icml_main.bbl
 Underfull \hbox (badness 1577) in paragraph at lines 9--16
 \T1/ptm/m/n/9 csse . 2023 . 025075$.  URL [][]$\T1/pcr/m/n/9 http : / / www . t
 echscience .
@@ -657,7 +766,7 @@ Underfull \hbox (badness 1286) in paragraph at lines 24--31
 i-
  []
 
-
+[7]
 Underfull \hbox (badness 3601) in paragraph at lines 120--127
 []\T1/ptm/m/n/9 Fang, W., Chen, Y., Ding, J., Yu, Z., Masque-lier, T.,
  []
@@ -684,7 +793,7 @@ File: Figs_new/figuers_1.pdf Graphic file (type pdf)
 File: Figs_new/figuers_2.pdf Graphic file (type pdf)
 <use Figs_new/figuers_2.pdf>
 
-Underfull \vbox (badness 1077) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
 Overfull \hbox (101.12445pt too wide) in paragraph at lines 78--92
@@ -727,7 +836,6 @@ Overfull \hbox (9.03531pt too wide) in paragraph at lines 147--178
  [] 
  []
 
-[12]
 File: Figs_new/figuersappendix.pdf Graphic file (type pdf)
 <use Figs_new/figuersappendix.pdf>
 
@@ -735,23 +843,28 @@ Overfull \hbox (57.81897pt too wide) in paragraph at lines 221--222
  [][] 
  []
 
+[12]
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <9> not available
 (Font)              Font shape `T1/pcr/m/sl' tried instead on input line 245.
-[13]
 File: Figs_new/cifar_accuracy.pdf Graphic file (type pdf)
 <use Figs_new/cifar_accuracy.pdf>
+
+Underfull \vbox (badness 2269) has occurred while \output is active []
+
+ [13]
+[14]
 File: Figs_new/mmlu_comparison.pdf Graphic file (type pdf)
 <use Figs_new/mmlu_comparison.pdf>
- [14] [15] [16]
+ [15]
 Underfull \hbox (badness 1226) in paragraph at lines 471--472
 []\T1/ptm/m/n/9 This sec-tion presents com-pre-hen-sive ex-per-i-men-tal re-sul
 ts of
  []
 
-[17
+[16
 
 
-] [18]
+] [17]
 Underfull \hbox (badness 10000) in paragraph at lines 570--571
 []\T1/ptm/m/n/9 Table [][]11[][] sum-ma-rizes the en-ergy con-sump-tion and bit
 -
@@ -767,12 +880,12 @@ Underfull \hbox (badness 1803) in paragraph at lines 570--571
 \T1/ptm/m/n/9 operands.Table [][]12[][] re-ports the MMLU ac-cu-racy of Qwen3-
  []
 
-) [19
+) [18
 
 
 
-] [20] (icml_main.aux)
+] [19] (icml_main.aux)
 Package rerunfilecheck Info: File `icml_main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on icml_main.xdv (20 pages, 203764 bytes).
+Output written on icml_main.xdv (19 pages, 204620 bytes).

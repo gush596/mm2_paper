@@ -95,6 +95,10 @@ pdflatex *_main.tex
 ### 10. 贡献 2/3 去重与措辞（2026-12-01）
 - 贡献 2 末尾句原为 "PRIME can thus be applied on..."，与贡献 3 的 "we propose PRIME" 重复（PRIME 被两次"介绍"）且翻译腔重；改为以 scheme 为主语的自然表述："the resulting scheme runs on neuromorphic chips and maps efficiently onto current mainstream binary hardware"；PRIME 的命名只保留在贡献 3。
 
+### 11. 摘要去 a/b + 硬件降权；方法开篇去 FP16 化（2026-12-02）
+- 摘要：去掉 a) / b) 分项（红删标注）；硬件描述压缩为 "spikes are decoded directly from the bit-level representation of data, replacing multiplications with lightweight bit-shift and accumulation operations"，随后接标准句 "PRIME can be applied on neuromorphic chips and can also be efficiently implemented on current mainstream binary hardware."；数字句（40.6%/10.5%）保留。
+- 方法开篇（3.1 之前）："bit-level structure of FP16 operands" → "bit-level representation of data"（红删蓝增）；详设指引句去掉 "(Direct FP16 Binary Parsing and Spike-driven Multiplication)" 的 FP16 字眼，新增 "Other data formats such as FP8 and INT4 are also supported (Appendix C/K)."（引 sec:fp8_int4）。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
