@@ -193,8 +193,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 86.
 )
 \Hy@SectionHShift=\skip49
-) (icml2026.sty
-Package: icml2026 2025/10/29 v2.0 ICML Conference Style File
+) (icml2027.sty
+Package: icml2027 2025/10/29 v2.0 ICML Conference Style File
 
 (times.sty
 Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
@@ -761,7 +761,7 @@ Underfull \hbox (badness 1286) in paragraph at lines 32--39
 i-
  []
 
-
+[7] [8]
 Underfull \hbox (badness 3601) in paragraph at lines 128--135
 []\T1/ptm/m/n/9 Fang, W., Chen, Y., Ding, J., Yu, Z., Masque-lier, T.,
  []
@@ -782,18 +782,18 @@ Underfull \hbox (badness 2865) in paragraph at lines 128--135
 / sciadv .
  []
 
-[7] [8] [9]) (icml_appendix
+[9]) (icml_appendix
 File: Figs_new/figuers_1.pdf Graphic file (type pdf)
 <use Figs_new/figuers_1.pdf>
  [10]
 File: Figs_new/figuers_2.pdf Graphic file (type pdf)
 <use Figs_new/figuers_2.pdf>
-
+ [11]
 Overfull \hbox (101.12445pt too wide) in paragraph at lines 78--92
  [][] 
  []
 
-[11]
+
 Underfull \hbox (badness 1590) in paragraph at lines 127--128
 \T1/ptm/m/n/9 ($\OT1/cmr/m/n/9 0 []$\T1/ptm/m/n/9 ); with prob-a-bil-ity $\OT1/
 cmr/m/n/9 1\OML/cmm/m/it/9 =\OT1/cmr/m/n/9 2$ \T1/ptm/m/n/9 (\T1/pcr/m/n/9 spik
@@ -837,14 +837,17 @@ Overfull \hbox (57.81897pt too wide) in paragraph at lines 221--222
  [][] 
  []
 
+[13]
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <9> not available
 (Font)              Font shape `T1/pcr/m/sl' tried instead on input line 245.
-[13]
 File: Figs_new/cifar_accuracy.pdf Graphic file (type pdf)
 <use Figs_new/cifar_accuracy.pdf>
+ [14] [15]
 File: Figs_new/mmlu_comparison.pdf Graphic file (type pdf)
 <use Figs_new/mmlu_comparison.pdf>
- [14] [15] [16]
+ [16
+
+]
 Underfull \hbox (badness 1226) in paragraph at lines 471--472
 []\T1/ptm/m/n/9 This sec-tion presents com-pre-hen-sive ex-per-i-men-tal re-sul
 ts of
@@ -877,4 +880,4 @@ Underfull \hbox (badness 1803) in paragraph at lines 570--571
 Package rerunfilecheck Info: File `icml_main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on icml_main.xdv (20 pages, 210280 bytes).
+Output written on icml_main.xdv (20 pages, 212460 bytes).
