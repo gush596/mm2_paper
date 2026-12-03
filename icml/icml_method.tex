@@ -9,10 +9,10 @@ At the inference level, PRIME co-designs spike generation and multiplication aro
 \subsection{Preliminary}
 \label{sec:pre}
 
-Following the successful practice of many prior works~\cite{you2024spikezip,wang2022signed,huang2025differential,huang2024towards}, in this paper, we adopt ternary-spike-based MTNs with outputs in $\{-1, 0, +1\}$ as the core computational unit of the SNN. Throughout this paper, we use the following notation: $t \in \{1, \ldots, T\}$ denotes the timestep index, where $T$ is the total number of timesteps; $i$ indexes the threshold within an MTN and also the amplification loop in RMPA\deleted{; and $D$ denotes the intra-timestep spike dimension, i.e., the number of consecutive mantissa bits read per timestep}.
+Following the successful practice of many prior works~\cite{spikeziptf,wang2022signed,dcgs,ECMT}, in this paper, we adopt ternary-spike-based MTNs with outputs in $\{-1, 0, +1\}$ as the core computational unit of the SNN. Throughout this paper, we use the following notation: $t \in \{1, \ldots, T\}$ denotes the timestep index, where $T$ is the total number of timesteps; $i$ indexes the threshold within an MTN and also the amplification loop in RMPA\deleted{; and $D$ denotes the intra-timestep spike dimension, i.e., the number of consecutive mantissa bits read per timestep}.
 Each MTN in layer $\ell$ is characterized by a base threshold $\theta^\ell$ and $2n$ thresholds, comprising $n$ positive and $n$ negative ones. The $i$-th threshold in layer $\ell$, denoted $\lambda_i^\ell$, is defined as $\lambda_i^\ell = \theta^\ell / 2^{i-1}$ for the positive branch ($i = 1, \ldots, n$) and $\lambda_{n+i}^\ell = -\theta^\ell / 2^{i-1}$ for the negative branch ($i = 1, \ldots, n$), forming a symmetric set of geometrically decaying values around zero.
 
-Most ANN-to-SNN  methods are built upon rate coding~\cite{you2024spikezip,wang2022signed,wang2026training}. The neuronal dynamics of rate-coding-based MTNs can be described as the following equations: 
+Most ANN-to-SNN  methods are built upon rate coding~\cite{spikeziptf,wang2022signed,wang2026training}. The neuronal dynamics of rate-coding-based MTNs can be described as the following equations: 
 \begin{equation}
 \begin{aligned}
 \mathbf{m}^\ell[t] &= \mathbf{V}^\ell[t-1] + \mathbf{I}^{\ell}[t], &\quad
@@ -250,7 +250,7 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 \label{sec:hw}
 \movednote{This subsection is greatly simplified compared with the previous version; the detailed implementation, figures, and derivations are moved to Appendix~\ref{sec:hw_details}.}
 
-\deleted{Here we describe how the spike generation process is  bound to the binary representation of FP16 data, eliminating conventional membrane potential computation.}\added{Our method adapts well to binary data storage formats; here we focus on the FP16 version, and support for more formats is given in Appendix~\ref{sec:fp8_int4}.} The key is that each field of the FP16 format: sign, exponent, and mantissa can be mapped to the threshold and the spike corresponding to Eq.~\eqref{eqa:thres} and ~\eqref{eqa:spike}, enabling a purely read-based spike emission mechanism.
+\deleted{Here we describe how the spike generation process is  bound to the binary representation of FP16 data, eliminating conventional membrane potential computation.}\added{Our method adapts well to binary data storage formats; here we focus on the FP16 version, and support for more formats is given in Appendix~\ref{sec:fp8_int4}, which also makes PRIME orthogonal to quantization algorithms.} The key is that each field of the FP16 format: sign, exponent, and mantissa can be mapped to the threshold and the spike corresponding to Eq.~\eqref{eqa:thres} and ~\eqref{eqa:spike}, enabling a purely read-based spike emission mechanism.
 
 A normalized FP16 floating-point number is represented as:
 \begin{equation}

@@ -209,7 +209,7 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
    \label{tab:data_transmission}
    \end{table}
 
- As can be seen in Table~\ref{tab:data_transmission}, the transmission bit width of the proposed scheme is significantly lower than that of traditional ANN schemes, thus further saving energy consumption in the data transmission process.
+ As can be seen in Table~\ref{tab:data_transmission}, the transmission bit width of the proposed scheme is significantly lower than that of traditional ANN schemes, thus further saving energy consumption in the data transmission process. \added{Finally, multiplications account for more than 99\% of the inference process~\cite{hu2025mac, bouchakour2025analog}.}
 
  
 
@@ -245,7 +245,7 @@ This decomposition ensures that, for all spike patterns with $D \leq 3$, each in
 \deletednote{Deleted: \texttt{\string\addcontentsline} line of the previous version.}
 
 In ANN-to-SNN conversion, two execution modes can be distinguished based on the 
-temporal scheduling strategy: \textit{single-step mode} and \textit{multi-step mode}.
+temporal scheduling strategy: \textit{single-step mode} and \textit{multi-step mode}\added{, originally proposed by \citet{jelly}}.
 
 \paragraph{Single-Step Mode.}
 In single-step mode, the input data at each time step propagates through the entire 

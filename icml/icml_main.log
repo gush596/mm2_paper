@@ -703,6 +703,9 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )) (icml_relatedworks
 Missing character: There is no — ("2014) in font ptmr8t!
 ) (icml_method
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2]
 Underfull \hbox (badness 3118) in paragraph at lines 7--8
 |   []   |   []   |   []   |   []   |   []   |   []   |   []   |   []
  []
@@ -713,9 +716,6 @@ Underfull \hbox (badness 1371) in paragraph at lines 7--8
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [2]
 Overfull \hbox (0.57965pt too wide) detected at line 30
 [][][][][]\OT1/cmr/m/n/9 (\OT1/cmr/bx/n/9 m[]\OT1/cmr/m/n/9 [\OML/cmm/m/it/9 t\
 OT1/cmr/m/n/9 ]\OML/cmm/m/it/9 ; i\OT1/cmr/m/n/9 ) = []
@@ -723,7 +723,11 @@ OT1/cmr/m/n/9 ]\OML/cmm/m/it/9 ; i\OT1/cmr/m/n/9 ) = []
 
 File: Figs_new/01-neuron.pdf Graphic file (type pdf)
 <use Figs_new/01-neuron.pdf>
-[3] [4]) (icml_experiments [5]
+
+Underfull \vbox (badness 2042) has occurred while \output is active []
+
+ [3]
+[4]) (icml_experiments [5]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
@@ -747,46 +751,44 @@ echscience .
  []
 
 
-Underfull \hbox (badness 1270) in paragraph at lines 24--31
+Underfull \hbox (badness 1270) in paragraph at lines 32--39
 []\T1/ptm/m/n/9 Bu, T., Ding, J., Yu, Z., and Huang, T.  Op-ti-mized po-
  []
 
 
-Underfull \hbox (badness 1286) in paragraph at lines 24--31
+Underfull \hbox (badness 1286) in paragraph at lines 32--39
 \T1/ptm/m/it/9 Pro-ceed-ings of the AAAI Con-fer-ence on Ar-ti-fi-cial In-tel-l
 i-
  []
 
-[7]
-Underfull \hbox (badness 3601) in paragraph at lines 120--127
+
+Underfull \hbox (badness 3601) in paragraph at lines 128--135
 []\T1/ptm/m/n/9 Fang, W., Chen, Y., Ding, J., Yu, Z., Masque-lier, T.,
  []
 
 
-Underfull \hbox (badness 4366) in paragraph at lines 120--127
+Underfull \hbox (badness 4366) in paragraph at lines 128--135
 \T1/ptm/m/n/9 Chen, D., Huang, L., Zhou, H., Li, G., and Tian,
  []
 
 
-Underfull \hbox (badness 1838) in paragraph at lines 120--127
+Underfull \hbox (badness 1838) in paragraph at lines 128--135
 \T1/ptm/m/n/9 Y.  Spik-ing-jelly: An open-source ma-chine learn-ing in-
  []
 
 
-Underfull \hbox (badness 2865) in paragraph at lines 120--127
+Underfull \hbox (badness 2865) in paragraph at lines 128--135
 \T1/ptm/m/it/9 Ad-vances\T1/ptm/m/n/9 , 9(40):eadi1480, 2023.  doi: $10 . 1126 
 / sciadv .
  []
 
-[8] [9]) (icml_appendix
+[7] [8] [9]) (icml_appendix
 File: Figs_new/figuers_1.pdf Graphic file (type pdf)
 <use Figs_new/figuers_1.pdf>
+ [10]
 File: Figs_new/figuers_2.pdf Graphic file (type pdf)
 <use Figs_new/figuers_2.pdf>
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [10]
 Overfull \hbox (101.12445pt too wide) in paragraph at lines 78--92
  [][] 
  []
@@ -827,6 +829,7 @@ Overfull \hbox (9.03531pt too wide) in paragraph at lines 147--178
  [] 
  []
 
+[12]
 File: Figs_new/figuersappendix.pdf Graphic file (type pdf)
 <use Figs_new/figuersappendix.pdf>
 
@@ -834,28 +837,23 @@ Overfull \hbox (57.81897pt too wide) in paragraph at lines 221--222
  [][] 
  []
 
-[12]
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <9> not available
 (Font)              Font shape `T1/pcr/m/sl' tried instead on input line 245.
+[13]
 File: Figs_new/cifar_accuracy.pdf Graphic file (type pdf)
 <use Figs_new/cifar_accuracy.pdf>
-
-Underfull \vbox (badness 2269) has occurred while \output is active []
-
- [13]
-[14]
 File: Figs_new/mmlu_comparison.pdf Graphic file (type pdf)
 <use Figs_new/mmlu_comparison.pdf>
- [15]
+ [14] [15] [16]
 Underfull \hbox (badness 1226) in paragraph at lines 471--472
 []\T1/ptm/m/n/9 This sec-tion presents com-pre-hen-sive ex-per-i-men-tal re-sul
 ts of
  []
 
-[16
+[17
 
 
-] [17]
+] [18]
 Underfull \hbox (badness 10000) in paragraph at lines 570--571
 []\T1/ptm/m/n/9 Table [][]11[][] sum-ma-rizes the en-ergy con-sump-tion and bit
 -
@@ -871,12 +869,12 @@ Underfull \hbox (badness 1803) in paragraph at lines 570--571
 \T1/ptm/m/n/9 operands.Table [][]12[][] re-ports the MMLU ac-cu-racy of Qwen3-
  []
 
-) [18
+) [19
 
 
 
-] [19] (icml_main.aux)
+] [20] (icml_main.aux)
 Package rerunfilecheck Info: File `icml_main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on icml_main.xdv (19 pages, 206980 bytes).
+Output written on icml_main.xdv (20 pages, 210280 bytes).

@@ -103,6 +103,16 @@ pdflatex *_main.tex
 - 方法开篇 inference 段：去掉 "this eliminates the usage of multipliers" 与格式支持句，改为 "this greatly improves the inference efficiency on current mainstream binary hardware architectures and reduces power consumption."；此处不再提 FP16 与多格式。
 - 3.4 开头：原 "Here we describe how the spike generation process is bound to ... FP16 data..." 改为 "Our method adapts well to binary data storage formats; here we focus on the FP16 version, and support for more formats is given in Appendix~\ref{sec:fp8_int4}."（FP16 与多格式的提及移到 3.4）。
 
+### 13. 引言双补充 + 能耗/格式/引用整理（2026-12-03）
+- 引言 P2 末尾（任务1）：补"其他工作也运用二进制芯片特点"（移位替代乘 2/除 2 引 ECMT、量化表示转换引 SpikeZIP-TF）+ "has greatly inspired us"；P3 开头改 "Building on these observations"（两个观察 → 两个洞察，衔接顺）。
+- 引言 P4（任务2）：在 "At the encoding level" 前插入编码创新趋势句（差分编码 DCGS / 相位编码 Kim2018 / 基数编码 Wang2022，均复用已有条目）+ "We also improve the encoding:" 引入编码层。
+- 附录 B 末（任务3）：加 "Multiplications account for more than 99\% of the inference process"，新增条目 hu2025mac（DATE 2025）、bouchakour2025analog（NEWCAS 2025），均经检索核实。
+- 3.4（任务4）：格式支持句尾加 "which also makes PRIME orthogonal to quantization algorithms"。
+- 附录单步/多步节（任务5）：加 ", originally proposed by \citet{jelly}"（SpikingJelly = 已有 jelly 条目）。
+- **别名去重**：合并 6 对同文重复条目（dcgs/huang2025differential、ECMT/huang2024towards、spikeziptf/you2024spikezip、spikellm/xing2024spikellm、STA/jiang2024spatio、adaptive/jiangadaptive），保留短名条目（标题大小写规范），删除6 个 author-year 重复条目并统一引用键。
+- 相关工作标签修正："phase coding" 不再把基数编码算进去（拆为 phase coding + radix encoding，supports→support）。
+- 注：\sout 内不能嵌 \cite 的坑又踩一次，已绕开（cite 放删除线外）；huang2025differential 实为 ICML 2025 发表（条目暂保持 arXiv 形式与用户给法一致）。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
