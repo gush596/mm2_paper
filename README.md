@@ -113,6 +113,11 @@ pdflatex *_main.tex
 - 相关工作标签修正："phase coding" 不再把基数编码算进去（拆为 phase coding + radix encoding，supports→support）。
 - 注：\sout 内不能嵌 \cite 的坑又踩一次，已绕开（cite 放删除线外）；huang2025differential 实为 ICML 2025 发表（条目暂保持 arXiv 形式与用户给法一致）。
 
+### 14. 引言例子精简 + 综述句前移 + 附录稀疏度估算（2026-12-04）
+- 引言 P2 末只保留"多阈值中移位替代乘以2/除以2"例子（引 ECMT；删量化表示例子）；编码创新综述（差分/相位/基数）从 P4 移至 P2 末，顺序 root → 编码创新 → 芯片特点启发，与 P3 两洞察对应；P4 留 "We also improve the encoding:" 钩子。
+- 附录 B.1 开头新增：常规稀疏度能耗估算法（仿 SpikeZIP-TF #MAC/#AC 计数协议）、我们的 1-脉冲数 T(1+(D-1)/2) 与 firing rate (D+1)/(2D)、该法缺点（忽略膜电位-阈值比较与重置功耗）→ 引出本文操作级估算。
+- 乘法 99% 句移至 B.1 末尾并加衔接（"The elimination of multiplication is the decisive source of these savings: ..."），B.2 末原句删除。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
