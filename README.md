@@ -118,6 +118,9 @@ pdflatex *_main.tex
 - 附录 B.1 开头新增：常规稀疏度能耗估算法（仿 SpikeZIP-TF #MAC/#AC 计数协议）、我们的 1-脉冲数 T(1+(D-1)/2) 与 firing rate (D+1)/(2D)、该法缺点（忽略膜电位-阈值比较与重置功耗）→ 引出本文操作级估算。
 - 乘法 99% 句移至 B.1 末尾并加衔接（"The elimination of multiplication is the decisive source of these savings: ..."），B.2 末原句删除。
 
+### 15. 稀疏度估算补全（2026-12-04）
+- 附录 B.1 稀疏度段补全能量公式（仿 SpikeZIP-TF #MAC/#AC 协议）：E_ANN = N·E_MAC、E_SNN(T,D) = N·T(1+(D-1)/2)·E_AC（E_MAC=4.6pJ、E_AC=0.06pJ，取自表4）；新增 tab:sparsity_energy：各 (T,D) 的每-synop 能耗（0.06–0.36 pJ）与相对 FP32 ANN 比率（1.30%–7.83%）；缺点句改为只覆盖累加、忽略比较/重置→低估，衔接操作级估算（同单位可比）。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：

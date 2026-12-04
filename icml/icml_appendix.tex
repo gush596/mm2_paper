@@ -69,7 +69,43 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
 
 \subsection{Computational Energy Consumption}
 
-\added{A common practice in ANN-to-SNN conversion is to estimate computational energy from the sparsity of the spike trains: the number of synaptic operations is counted with the spike statistics and multiplied by the per-operation energy~\cite{spikeziptf}. In PRIME, the spike statistics are determined by $T$ and $D$: within each cycle the first bit is always $1$ (the implicit leading one), and the remaining $D-1$ bits take $0$ or $1$ with equal probability, so the expected number of $1$-valued spikes is $T\left(1+\frac{D-1}{2}\right)$ per activation, corresponding to a firing rate of $\left(1+\frac{D-1}{2}\right)/D = \frac{D+1}{2D}$. However, this sparsity-based accounting neglects the power consumed by membrane-potential--threshold comparisons and membrane-potential resets. To better match current mainstream hardware, we therefore provide an operation-level accounting of the energy.} Based on the proposed spike acquisition method, all multiplication operations $w \times x$ are fully decomposed into integer-level additions and bit-shift operations. For reference, prior work has established that FP32 multiplication consumes 3.7\,pJ and FP16 multiplication consumes 1.1\,pJ~\cite{energy}, as summarized in Table~\ref{tab:energy_operation}.
+\added{A common practice in ANN-to-SNN conversion is to estimate computational energy from the sparsity of the spike trains: the number of synaptic operations is counted with the spike statistics and multiplied by the per-operation energy~\cite{spikeziptf}. Following this protocol, the energy of the FP32 ANN and the converted SNN are estimated as}
+\begin{equation}
+\label{eqa:sparsity}
+\added{E_{\mathrm{ANN}} = N\,E_{\mathrm{MAC}}, \qquad E_{\mathrm{SNN}}(T,D) = N\,T\!\left(1+\frac{D-1}{2}\right) E_{\mathrm{AC}},}
+\end{equation}
+\added{where $N$ denotes the number of synaptic operations, $E_{\mathrm{MAC}} = 4.6\,\text{pJ}$ (FP32 multiplication and addition) and $E_{\mathrm{AC}} = 0.06\,\text{pJ}$ (INT16 addition) are taken from Table~\ref{tab:energy_operation}. The spike statistics are determined by $T$ and $D$: within each cycle the first bit is always $1$ (the implicit leading one), and the remaining $D-1$ bits take $0$ or $1$ with equal probability, so the expected number of $1$-valued spikes is $T\left(1+\frac{D-1}{2}\right)$ per activation. The resulting estimates are reported in Table~\ref{tab:sparsity_energy}.}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\added{Energy Estimated by the Sparsity-Based Protocol and Energy Ratio Relative to the FP32 ANN for Different $(T,\,D)$ Configurations (Unit: pJ)}}
+    \label{tab:sparsity_energy}
+    \resizebox{0.5\textwidth}{!}{%
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Energy (pJ)} & $D{=}1$ & $D{=}2$ & $D{=}3$ \\
+        \midrule
+        $T{=}1$ & 0.060 & 0.090 & 0.120 \\
+        $T{=}2$ & 0.120 & 0.180 & 0.240 \\
+        $T{=}3$ & 0.180 & 0.270 & 0.360 \\
+        \midrule
+        FP32 (ANN) & \multicolumn{3}{c}{4.600} \\
+        \bottomrule
+    \end{tabular}}
+    \vspace{0.8em}
+    \resizebox{0.5\textwidth}{!}{%
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Energy Ratio (vs.\ FP32 ANN)} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
+        \midrule
+        $D{=}1$ & 1.30\% & 2.61\% & 3.91\% \\
+        $D{=}2$ & 1.96\% & 3.91\% & 5.87\% \\
+        $D{=}3$ & 2.61\% & 5.22\% & 7.83\% \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+\added{This sparsity-based accounting, however, covers only the spike-driven accumulations: it neglects the power consumed by membrane-potential--threshold comparisons and membrane-potential resets, and thus underestimates the total energy. To better match current mainstream hardware, we therefore provide an operation-level accounting of the energy.} Based on the proposed spike acquisition method, all multiplication operations $w \times x$ are fully decomposed into integer-level additions and bit-shift operations. For reference, prior work has established that FP32 multiplication consumes 3.7\,pJ and FP16 multiplication consumes 1.1\,pJ~\cite{energy}, as summarized in Table~\ref{tab:energy_operation}.
 
 \begin{table}[htbp]
     \centering
