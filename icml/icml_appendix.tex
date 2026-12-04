@@ -69,7 +69,7 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
 
 \subsection{Computational Energy Consumption}
 
-Based on the proposed spike acquisition method, all multiplication operations $w \times x$ are fully decomposed into integer-level additions and bit-shift operations. For reference, prior work has established that FP32 multiplication consumes 3.7\,pJ and FP16 multiplication consumes 1.1\,pJ~\cite{energy}, as summarized in Table~\ref{tab:energy_operation}.
+\added{A common practice in ANN-to-SNN conversion is to estimate computational energy from the sparsity of the spike trains: the number of synaptic operations is counted with the spike statistics and multiplied by the per-operation energy~\cite{spikeziptf}. In PRIME, the spike statistics are determined by $T$ and $D$: within each cycle the first bit is always $1$ (the implicit leading one), and the remaining $D-1$ bits take $0$ or $1$ with equal probability, so the expected number of $1$-valued spikes is $T\left(1+\frac{D-1}{2}\right)$ per activation, corresponding to a firing rate of $\left(1+\frac{D-1}{2}\right)/D = \frac{D+1}{2D}$. However, this sparsity-based accounting neglects the power consumed by membrane-potential--threshold comparisons and membrane-potential resets. To better match current mainstream hardware, we therefore provide an operation-level accounting of the energy.} Based on the proposed spike acquisition method, all multiplication operations $w \times x$ are fully decomposed into integer-level additions and bit-shift operations. For reference, prior work has established that FP32 multiplication consumes 3.7\,pJ and FP16 multiplication consumes 1.1\,pJ~\cite{energy}, as summarized in Table~\ref{tab:energy_operation}.
 
 \begin{table}[htbp]
     \centering
@@ -138,7 +138,7 @@ Following established hardware scaling rules, energy consumption scales sub-line
     \item \textbf{Cross-cycle accumulation}: right-shift by $(D+Tr_2-1)$ bits followed by addition. The maximum operand widths are INT24 ($D=2$) and INT25 ($D=3$), both truncated to INT16 addition: $0.03+0.06=0.09\,\text{pJ}$.
 \end{enumerate}
 
-The energy requirements for all subsequent cycles ($T>2$) are identical to those of Cycle 2. The total energy consumption in representative configurations $(T, D)$ is reported in Table~\ref{tab:power_consumption}.
+The energy requirements for all subsequent cycles ($T>2$) are identical to those of Cycle 2. \added{The elimination of multiplication is the decisive source of these savings: multiplications account for more than 99\% of the inference process~\cite{hu2025mac, bouchakour2025analog}.} The total energy consumption in representative configurations $(T, D)$ is reported in Table~\ref{tab:power_consumption}.
 
 \begin{table}[htbp]
     \centering
@@ -209,7 +209,7 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
    \label{tab:data_transmission}
    \end{table}
 
- As can be seen in Table~\ref{tab:data_transmission}, the transmission bit width of the proposed scheme is significantly lower than that of traditional ANN schemes, thus further saving energy consumption in the data transmission process. \added{Finally, multiplications account for more than 99\% of the inference process~\cite{hu2025mac, bouchakour2025analog}.}
+ As can be seen in Table~\ref{tab:data_transmission}, the transmission bit width of the proposed scheme is significantly lower than that of traditional ANN schemes, thus further saving energy consumption in the data transmission process.
 
  
 
