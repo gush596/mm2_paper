@@ -96,11 +96,11 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
     \resizebox{0.5\textwidth}{!}{%
     \begin{tabular}{lccc}
         \toprule
-        \textbf{Energy Ratio (vs.\ FP32 ANN)} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
+        \textbf{Energy Ratio (vs.\ FP32 ANN)} & $D{=}1$ & $D{=}2$ & $D{=}3$ \\
         \midrule
-        $D{=}1$ & 19.57\% & 39.13\% & 58.70\% \\
-        $D{=}2$ & 29.35\% & 58.70\% & 88.04\% \\
-        $D{=}3$ & 39.13\% & 78.26\% & 117.39\% \\
+        $T{=}1$ & 19.57\% & 29.35\% & 39.13\% \\
+        $T{=}2$ & 39.13\% & 58.70\% & 78.26\% \\
+        $T{=}3$ & 58.70\% & 88.04\% & 117.39\% \\
         \bottomrule
     \end{tabular}}
 \end{table}
@@ -198,17 +198,17 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
     \resizebox{0.5\textwidth}{!}{%
     \begin{tabular}{lccc}
         \toprule
-        \textbf{Energy Ratio} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
+        \textbf{Energy Ratio} & $D{=}1$ & $D{=}2$ & $D{=}3$ \\
         \midrule
         \multicolumn{4}{l}{\textbf{SNN/FP32}} \\
-        $D{=}1$ & 2.43\% & 5.68\% & 8.92\% \\
-        $D{=}2$ & 4.46\% & 8.92\% & 13.38\% \\
-        $D{=}3$ & 5.27\% & 10.54\% & 15.81\% \\
+        $T{=}1$ & 2.43\% & 5.68\% & 8.92\% \\
+        $T{=}2$ & 4.46\% & 8.92\% & 13.38\% \\
+        $T{=}3$ & 5.27\% & 10.54\% & 15.81\% \\
         \midrule
         \multicolumn{4}{l}{\moved{\textbf{SNN/FP16}}} \\
-        \moved{$D{=}1$} & \moved{8.18\%} & \moved{19.09\%} & \moved{30.00\%} \\
-        \moved{$D{=}2$} & \moved{15.00\%} & \moved{30.00\%} & \moved{45.00\%} \\
-        \moved{$D{=}3$} & \moved{17.73\%} & \moved{35.45\%} & \moved{53.18\%} \\
+        \moved{$T{=}1$} & \moved{8.18\%} & \moved{19.09\%} & \moved{30.00\%} \\
+        \moved{$T{=}2$} & \moved{15.00\%} & \moved{30.00\%} & \moved{45.00\%} \\
+        \moved{$T{=}3$} & \moved{17.73\%} & \moved{35.45\%} & \moved{53.18\%} \\
         \bottomrule
     \end{tabular}}
 \end{table}
