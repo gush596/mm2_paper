@@ -74,7 +74,7 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
 \label{eqa:sparsity}
 \added{E_{\mathrm{ANN}} = N\,E_{\mathrm{MAC}}, \qquad E_{\mathrm{SNN}}(T,D) = N\,T\!\left(1+\frac{D-1}{2}\right) E_{\mathrm{AC}},}
 \end{equation}
-\added{where $N$ denotes the number of synaptic operations, $E_{\mathrm{MAC}} = 4.6\,\text{pJ}$ (FP32 multiplication and addition) and $E_{\mathrm{AC}} = 0.06\,\text{pJ}$ (INT16 addition) are taken from Table~\ref{tab:energy_operation}. The spike statistics are determined by $T$ and $D$: within each cycle the first bit is always $1$ (the implicit leading one), and the remaining $D-1$ bits take $0$ or $1$ with equal probability, so the expected number of $1$-valued spikes is $T\left(1+\frac{D-1}{2}\right)$ per activation. The resulting estimates are reported in Table~\ref{tab:sparsity_energy}.}
+\added{where $N$ denotes the number of synaptic operations, $E_{\mathrm{MAC}} = 4.6\,\text{pJ}$ (FP32 multiplication and addition) and $E_{\mathrm{AC}} = 0.9\,\text{pJ}$ (FP32 addition) are taken from Table~\ref{tab:energy_operation}. The spike statistics are determined by $T$ and $D$: within each cycle the first bit is always $1$ (the implicit leading one), and the remaining $D-1$ bits take $0$ or $1$ with equal probability, so the expected number of $1$-valued spikes is $T\left(1+\frac{D-1}{2}\right)$ per activation. The resulting estimates are reported in Table~\ref{tab:sparsity_energy}.}
 
 \begin{table}[htbp]
     \centering
@@ -85,9 +85,9 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
         \toprule
         \textbf{Energy (pJ)} & $D{=}1$ & $D{=}2$ & $D{=}3$ \\
         \midrule
-        $T{=}1$ & 0.060 & 0.090 & 0.120 \\
-        $T{=}2$ & 0.120 & 0.180 & 0.240 \\
-        $T{=}3$ & 0.180 & 0.270 & 0.360 \\
+        $T{=}1$ & 0.900 & 1.350 & 1.800 \\
+        $T{=}2$ & 1.800 & 2.700 & 3.600 \\
+        $T{=}3$ & 2.700 & 4.050 & 5.400 \\
         \midrule
         FP32 (ANN) & \multicolumn{3}{c}{4.600} \\
         \bottomrule
@@ -98,14 +98,14 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
         \toprule
         \textbf{Energy Ratio (vs.\ FP32 ANN)} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
         \midrule
-        $D{=}1$ & 1.30\% & 2.61\% & 3.91\% \\
-        $D{=}2$ & 1.96\% & 3.91\% & 5.87\% \\
-        $D{=}3$ & 2.61\% & 5.22\% & 7.83\% \\
+        $D{=}1$ & 19.57\% & 39.13\% & 58.70\% \\
+        $D{=}2$ & 29.35\% & 58.70\% & 88.04\% \\
+        $D{=}3$ & 39.13\% & 78.26\% & 117.39\% \\
         \bottomrule
     \end{tabular}}
 \end{table}
 
-\added{This sparsity-based accounting, however, covers only the spike-driven accumulations: it neglects the power consumed by membrane-potential--threshold comparisons and membrane-potential resets, and thus underestimates the total energy. To better match current mainstream hardware, we therefore provide an operation-level accounting of the energy.} Based on the proposed spike acquisition method, all multiplication operations $w \times x$ are fully decomposed into integer-level additions and bit-shift operations. For reference, prior work has established that FP32 multiplication consumes 3.7\,pJ and FP16 multiplication consumes 1.1\,pJ~\cite{energy}, as summarized in Table~\ref{tab:energy_operation}.
+\added{This sparsity-based accounting, however, covers only the spike-driven accumulations: it neglects the power consumed by membrane-potential--threshold comparisons and membrane-potential resets, and treats every accumulation as a floating-point addition. Since PRIME is realized with integer-level shift-and-accumulate operations on current mainstream binary hardware, we provide an operation-level accounting of the energy that better matches the actual implementation.} Based on the proposed spike acquisition method, all multiplication operations $w \times x$ are fully decomposed into integer-level additions and bit-shift operations. For reference, prior work has established that FP32 multiplication consumes 3.7\,pJ and FP16 multiplication consumes 1.1\,pJ~\cite{energy}, as summarized in Table~\ref{tab:energy_operation}.
 
 \begin{table}[htbp]
     \centering
