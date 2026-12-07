@@ -121,6 +121,9 @@ pdflatex *_main.tex
 ### 15. 稀疏度估算补全（2026-12-04）
 - 附录 B.1 稀疏度段补全能量公式（仿 SpikeZIP-TF #MAC/#AC 协议）：E_ANN = N·E_MAC、E_SNN(T,D) = N·T(1+(D-1)/2)·E_AC（E_MAC=4.6pJ、E_AC=0.06pJ，取自表4）；新增 tab:sparsity_energy：各 (T,D) 的每-synop 能耗（0.06–0.36 pJ）与相对 FP32 ANN 比率（1.30%–7.83%）；缺点句改为只覆盖累加、忽略比较/重置→低估，衔接操作级估算（同单位可比）。
 
+### 16. 相关工作 Transformer 转换句改写（2026-12-07）
+- "For Transformer conversion" 句：删 ECMT "but retains floating-point multiplication"（说法有误）与 STA "but requires hundreds of timesteps" 两个逐项缺点；逐项只保留贡献，句末接总体缺点（\added{"; however, these methods still require a considerable number of timesteps to achieve sufficient precision"}）。行内红删蓝增标注（\cite 不进 \sout）。仅改 icml/，iclr/ 同句未动。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
