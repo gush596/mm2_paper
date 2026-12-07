@@ -122,7 +122,10 @@ pdflatex *_main.tex
 - 附录 B.1 稀疏度段补全能量公式（仿 SpikeZIP-TF #MAC/#AC 协议）：E_ANN = N·E_MAC、E_SNN(T,D) = N·T(1+(D-1)/2)·E_AC（E_MAC=4.6pJ、E_AC=0.06pJ，取自表4）；新增 tab:sparsity_energy：各 (T,D) 的每-synop 能耗（0.06–0.36 pJ）与相对 FP32 ANN 比率（1.30%–7.83%）；缺点句改为只覆盖累加、忽略比较/重置→低估，衔接操作级估算（同单位可比）。
 
 ### 16. 相关工作 Transformer 转换句改写（2026-12-07）
-- "For Transformer conversion" 句：删 ECMT "but retains floating-point multiplication"（说法有误）与 STA "but requires hundreds of timesteps" 两个逐项缺点；逐项只保留贡献，句末接总体缺点（\added{"; however, these methods still require a considerable number of timesteps to achieve sufficient precision"}）。行内红删蓝增标注（\cite 不进 \sout）。仅改 icml/，iclr/ 同句未动。
+- "For Transformer conversion" 句：删 ECMT "but retains floating-point multiplication"（说法有误）与 STA "but requires hundreds of timesteps" 两个逐项缺点；逐项只保留贡献，句末接总体缺点（\added{"; however, these methods still require a considerable number of timesteps to achieve sufficient precision"}）。行内红删蓝增标注（\cite 不进 \sout）。
+- iclr/ 同句已同步（投稿干净版，直接改文本、不加标注）。
+
+**item 15 更正备注（2026-12-07）**：稀疏度估算的 E_AC 当天晚些时候经用户指出已修正为 0.9 pJ（FP32 加法，与 SpikeZIP-TF 可比的文献标准常数），表格重算为 0.9–5.4 pJ/synop、比率 19.57%–117.39%（T=3,D=3 超 ANN）；上文 item 15 中 0.06pJ/0.06–0.36pJ/1.30%–7.83% 为修正前数值。后续 T/D 方向两次修正（比率块/能耗块标签对齐）见 commit dad1f24、f4727a5。
 
 ## 语言约束
 
