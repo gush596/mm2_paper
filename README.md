@@ -133,7 +133,7 @@ pdflatex *_main.tex
 - 引言:P2 ECMT 句 "bit shifts replace multiplication and division by 2" → "bit shifts replace scaling by 2";P4 "with multiplications replaced by shift-and-add operations" → ", where only lightweight bit-shift and accumulation operations are required";贡献 2 同摘要简版(replace conventional spike-acquisition process with a direct readout + shift-and-add);贡献 4 数字句同摘要口径。
 - 方法:开篇 "co-designs spike generation and multiplication" → "spike-driven computation"(行内红删蓝增);3.2 "...bit-shifting, eliminating the need for explicit multiplication" → "...bit-shifting alone";3.4 末数字句同摘要口径。
 - 结论:补全四操作 "eliminating the membrane-potential accumulation, threshold comparison, and reset of conventional spike acquisition"(红删蓝增)。
-- **口径：用户明确不改能量口径**——数值保持 10.5%/35.5%（分母仍是附录表 6 的乘积级基准 FP32 3.7 / FP16 1.1 pJ），正文仅把措辞从“FP32 multiplication energy consumption”改为“FP32 ANN energy consumption (…of the FP16 ANN)”；表 4/表 6 两种基准并存维持原样（曾误改为 MAC 口径 8.5%/26.0% 并重算表 6，已按用户指示全部回退）。
+- **能量口径（用户两轮后最终定）：改为 MAC 级**——用户先只要措辞改动（曾要求回退数值），后经仔细考虑确认改为 MAC 基准。最终：正文三处数字句 `8.5% of the FP32 ANN energy consumption (26.0% of the FP16 ANN)`；附录表 6 基准 FP16(ANN) 1.500 / FP32(ANN) 4.600（mult+add），比率块重算（SNN/FP32：1.96/4.57/7.17、3.59/7.17/10.76、4.24/8.48/12.72；SNN/FP16：6/14/22、11/22/33、13/26/39）；表注 + B.1 加基准定义句。与表 4 的 E_MAC=4.6 统一。
 - 不改项（用户确认）：相关工作 SpikedAttention "trace-driven matrix multiplication"（被引方法自身机制）、红删线内旧文字、图 1 图注。
 - ICLR 版未同步（待用户指示）。
 
