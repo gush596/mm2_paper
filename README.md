@@ -134,6 +134,7 @@ pdflatex *_main.tex
 - 方法:开篇 "co-designs spike generation and multiplication" → "spike-driven computation"(行内红删蓝增);3.2 "...bit-shifting, eliminating the need for explicit multiplication" → "...bit-shifting alone";3.4 末数字句同摘要口径。
 - 结论:补全四操作 "eliminating the membrane-potential accumulation, threshold comparison, and reset of conventional spike acquisition"(红删蓝增)。
 - **能量口径（用户两轮后最终定）：改为 MAC 级**——用户先只要措辞改动（曾要求回退数值），后经仔细考虑确认改为 MAC 基准。最终：正文三处数字句 `8.5% of the FP32 ANN energy consumption (26.0% of the FP16 ANN)`；附录表 6 基准 FP16(ANN) 1.500 / FP32(ANN) 4.600（mult+add），比率块重算（SNN/FP32：1.96/4.57/7.17、3.59/7.17/10.76、4.24/8.48/12.72；SNN/FP16：6/14/22、11/22/33、13/26/39）；表注保留；B.1 基准定义句与 "multiplications account for 99%+ of inference" 句（含 hu2025mac/bouchakour2025analog 两条 bib）经用户指示删除，B.1 以 "...is reported in Table 6" 收尾。
+- **补 MAC 加法项（用户指出）**：表 6 能量计算原先漏了 MAC 中的那一次加法，且设置格式固定 FP16 → 每个 SNN 能量值补一次 FP16 加法（0.4 pJ，表 5 的 16-bit FAdd），B.1 新增 "Output Accumulation" 段说明；能量格全量 +0.4（D=1：0.490/0.610/0.730；D=2：0.565/0.730/0.895；D=3：0.595/0.790/0.985），比率块重算（SNN/FP32：10.65/13.26/15.87、12.28/15.87/19.46、12.93/17.17/21.41；SNN/FP16：32.67/40.67/48.67、37.67/48.67/59.67、39.67/52.67/65.67），正文三处数字句同步为 17.2%/52.7%。补后 SNN 侧（乘积流水线+输出累加）与 ANN 侧（mult+add）同为完整 MAC，边界对称。
 - 不改项（用户确认）：相关工作 SpikedAttention "trace-driven matrix multiplication"（被引方法自身机制）、红删线内旧文字、图 1 图注。
 - ICLR 版未同步（待用户指示）。
 
