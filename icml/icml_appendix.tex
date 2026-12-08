@@ -174,7 +174,7 @@ Following established hardware scaling rules, energy consumption scales sub-line
     \item \textbf{Cross-cycle accumulation}: right-shift by $(D+Tr_2-1)$ bits followed by addition. The maximum operand widths are INT24 ($D=2$) and INT25 ($D=3$), both truncated to INT16 addition: $0.03+0.06=0.09\,\text{pJ}$.
 \end{enumerate}
 
-The energy requirements for all subsequent cycles ($T>2$) are identical to those of Cycle 2. \added{The elimination of multiplication is the decisive source of these savings: multiplications account for more than 99\% of the inference process~\cite{hu2025mac, bouchakour2025analog}.} The total energy consumption in representative configurations $(T, D)$ is reported in Table~\ref{tab:power_consumption}\added{, where the ANN baselines are the per-synop MAC energies (multiplication and addition): $4.6\,\text{pJ}$ for FP32 and $1.5\,\text{pJ}$ for FP16}.
+The energy requirements for all subsequent cycles ($T>2$) are identical to those of Cycle 2. The total energy consumption in representative configurations $(T, D)$ is reported in Table~\ref{tab:power_consumption}.
 
 \begin{table}[htbp]
     \centering
