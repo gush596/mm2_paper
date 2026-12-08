@@ -174,14 +174,13 @@ Following established hardware scaling rules, energy consumption scales sub-line
     \item \textbf{Cross-cycle accumulation}: right-shift by $(D+Tr_2-1)$ bits followed by addition. The maximum operand widths are INT24 ($D=2$) and INT25 ($D=3$), both truncated to INT16 addition: $0.03+0.06=0.09\,\text{pJ}$.
 \end{enumerate}
 
-The energy requirements for all subsequent cycles ($T>2$) are identical to those of Cycle 2. \added{The elimination of multiplication is the decisive source of these savings: multiplications account for more than 99\% of the inference process~\cite{hu2025mac, bouchakour2025analog}.} The total energy consumption in representative configurations $(T, D)$ is reported in Table~\ref{tab:power_consumption}\added{, where the ANN baselines are the per-synop MAC energies (multiplication and addition): $4.6\,\text{pJ}$ for FP32 and $1.5\,\text{pJ}$ for FP16}.
+The energy requirements for all subsequent cycles ($T>2$) are identical to those of Cycle 2. \added{The elimination of multiplication is the decisive source of these savings: multiplications account for more than 99\% of the inference process~\cite{hu2025mac, bouchakour2025analog}.} The total energy consumption in representative configurations $(T, D)$ is reported in Table~\ref{tab:power_consumption}.
 
 \begin{table}[htbp]
     \centering
     \caption{Total Energy Consumption and Energy Ratio Relative to FP32\added{ and FP16} for Different $(T,\,D)$ Configurations (Unit: pJ)}
     \label{tab:power_consumption}
     \movednote{(The energy ratio relative to FP16 is merged here from Table~6 of the previous version, and the duplicated energy grid in that table is removed.)}
-    \added{\textit{[(The ANN energy baselines are updated to the per-synop MAC energies (multiplication and addition): FP32 $=4.6\,\text{pJ}$, FP16 $=1.5\,\text{pJ}$; the energy ratios are recomputed accordingly.)]}}
     \resizebox{0.5\textwidth}{!}{%
     \begin{tabular}{lccc}
         \toprule
@@ -191,8 +190,8 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
         $D{=}2$ & 0.165 & 0.330 & 0.495 \\
         $D{=}3$ & 0.195 & 0.390 & 0.585 \\
         \midrule
-        FP16 (ANN) & \multicolumn{3}{c}{1.500} \\
-        FP32 (ANN) & \multicolumn{3}{c}{4.600} \\
+        FP16 (ANN) & \multicolumn{3}{c}{1.100} \\
+        FP32 (ANN) & \multicolumn{3}{c}{3.700} \\
         \bottomrule
     \end{tabular}}
     \vspace{0.8em}
@@ -202,14 +201,14 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
         \textbf{Energy Ratio} & $T{=}1$ & $T{=}2$ & $T{=}3$ \\
         \midrule
         \multicolumn{4}{l}{\textbf{SNN/FP32}} \\
-        $D{=}1$ & 1.96\% & 4.57\% & 7.17\% \\
-        $D{=}2$ & 3.59\% & 7.17\% & 10.76\% \\
-        $D{=}3$ & 4.24\% & 8.48\% & 12.72\% \\
+        $D{=}1$ & 2.43\% & 5.68\% & 8.92\% \\
+        $D{=}2$ & 4.46\% & 8.92\% & 13.38\% \\
+        $D{=}3$ & 5.27\% & 10.54\% & 15.81\% \\
         \midrule
         \multicolumn{4}{l}{\moved{\textbf{SNN/FP16}}} \\
-        \moved{$D{=}1$} & \moved{6.00\%} & \moved{14.00\%} & \moved{22.00\%} \\
-        \moved{$D{=}2$} & \moved{11.00\%} & \moved{22.00\%} & \moved{33.00\%} \\
-        \moved{$D{=}3$} & \moved{13.00\%} & \moved{26.00\%} & \moved{39.00\%} \\
+        \moved{$D{=}1$} & \moved{8.18\%} & \moved{19.09\%} & \moved{30.00\%} \\
+        \moved{$D{=}2$} & \moved{15.00\%} & \moved{30.00\%} & \moved{45.00\%} \\
+        \moved{$D{=}3$} & \moved{17.73\%} & \moved{35.45\%} & \moved{53.18\%} \\
         \bottomrule
     \end{tabular}}
 \end{table}
