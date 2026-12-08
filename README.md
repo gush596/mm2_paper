@@ -127,6 +127,16 @@ pdflatex *_main.tex
 
 **item 15 更正备注（2026-12-07）**：稀疏度估算的 E_AC 当天晚些时候经用户指出已修正为 0.9 pJ（FP32 加法，与 SpikeZIP-TF 可比的文献标准常数），表格重算为 0.9–5.4 pJ/synop、比率 19.57%–117.39%（T=3,D=3 超 ANN）；上文 item 15 中 0.06pJ/0.06–0.36pJ/1.30%–7.83% 为修正前数值。后续 T/D 方向两次修正（比率块/能耗块标签对齐）见 commit dad1f24、f4727a5。
 
+### 17. 正文去“对比乘法”（2026-12-08）
+- 原则（用户定）：正文不与“乘法”对比；对比对象改为 ANN 或传统脉冲获取过程（膜电位累加/阈值比较/脉冲发放/膜电位重置）。逐条审核后执行（方案存 icml_mult_removal_plan_2026-12-08.md）：
+- 摘要：`replacing multiplications with…` → `replacing the conventional spike-acquisition process with a direct readout, and requiring only lightweight bit-shift and accumulation operations`（用户要求摘要简版、不展开四操作）；数字句 `10.5% of the FP32 multiplication energy (35.5% of FP16)` → `8.5% of the FP32 ANN energy consumption (26.0% of the FP16 ANN)`（红删蓝增）。
+- 引言：P2 ECMT 句 “bit shifts replace multiplication and division by 2” → “bit shifts replace scaling by 2”；P4 “with multiplications replaced by shift-and-add operations” → “, where only lightweight bit-shift and accumulation operations are required”；贡献 2 同摘要简版（replace conventional spike-acquisition process with a direct readout + shift-and-add）；贡献 4 数字句同摘要口径。
+- 方法：开篇 “co-designs spike generation and multiplication” → “spike-driven computation”（行内红删蓝增）；3.2 “…bit-shifting, eliminating the need for explicit multiplication” → “…bit-shifting alone”；3.4 末数字句同摘要口径。
+- 结论：补全四操作 “eliminating the membrane-potential accumulation, threshold comparison, and reset of conventional spike acquisition”（红删蓝增）。
+- **口径统一（选 b）**：能耗对比分母从乘积级（FMult 3.7/1.1 pJ）改为 MAC 级（mult+add：FP32 4.6 / FP16 1.5 pJ），与表 4 的 E_MAC=4.6 统一。附录表 6 重算：FP16(ANN) 1.100→1.500、FP32(ANN) 3.700→4.600；SNN/FP32 比率块 1.96/4.57/7.17、3.59/7.17/10.76、4.24/8.48/12.72；SNN/FP16 6/14/22、11/22/33、13/26/39；表注 + B.1 加基准边界说明。T=2,D=3 头条数字 10.5%/35.5% → 8.5%/26.0%。
+- 不改项（用户确认）：相关工作 SpikedAttention “trace-driven matrix multiplication”（被引方法自身机制）、红删线内旧文字、图 1 图注。
+- 已知边界备注：分子（0.390 pJ）为 spike 驱动乘积流水线、未含与 ANN 共享的输出累加；若对称计入（+0.06）则为 9.8%/30%，现口径略偏乐观，可按需再调。ICLR 版未同步（待用户指示）。
+
 ## 语言约束
 
 按要求"尽量不引入原论文中没有的英语语句、尽量不用原本没有的单词"：
