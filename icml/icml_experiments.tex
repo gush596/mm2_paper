@@ -83,7 +83,7 @@ For CV tasks, we validate the effectiveness of PRIME on the classic CNN and Tran
 
 
 
-The experimental results on ImageNet-1K are presented in Table~\ref{tab:comparison}. \hwrevised{The results show that} PRIME consistently achieves lower conversion error across both CNN and Transformer architectures. Compared with the classic baseline DCGS~(\cite{dcgs}), PRIME uses only two timesteps to achieve lower accuracy degradation on VGG and ResNet ($0.04\%$ vs. $0.08\%$, $0.00\%$ vs. $0.38\%$). It demonstrates more pronounced advantages on ViT and EVA architectures ($0.00\%$ vs. $0.39\%$, $0.00\%$ vs. $0.33\%$). In summary, PRIME is the closest to lossless ANN-to-SNN conversion among the existing frameworks in Table \ref{tab:comparison}, while further reducing the inter-layer bit-width during hardware deployment ($13$ bits vs. $16$ bits). (\hwrevised{For additional analysis, the full  results across all $(T, D)$ configurations are provided in Appendix~\ref{overall_imagenet} (Table~\ref{tab:appendix_imagenet}). )}
+The experimental results on ImageNet-1K are presented in Table~\ref{tab:comparison}. \hwrevised{The results show that} PRIME consistently achieves lower conversion error across both CNN and Transformer architectures. Compared with the classic baseline DCGS~\cite{dcgs}, PRIME uses only two timesteps to achieve lower accuracy degradation on VGG and ResNet ($0.04\%$ vs. $0.08\%$, $0.00\%$ vs. $0.38\%$). It demonstrates more pronounced advantages on ViT and EVA architectures ($0.00\%$ vs. $0.39\%$, $0.00\%$ vs. $0.33\%$). In summary, PRIME is the closest to lossless ANN-to-SNN conversion among the existing frameworks in Table \ref{tab:comparison}, while further reducing the inter-layer bit-width during hardware deployment ($13$ bits vs. $16$ bits). (\hwrevised{For additional analysis, the full  results across all $(T, D)$ configurations are provided in Appendix~\ref{overall_imagenet} (Table~\ref{tab:appendix_imagenet}). )}
 
 
 
@@ -239,8 +239,7 @@ By default, we adopt the full FP16 exponent bit-width (5 bits) to set the thresh
   \scriptsize  
   \caption{Ablation study on lightweight threshold-range optimization via exponent-bit 
   width reduction (\texttt{width=4}) on ImageNet-1K, evaluated across different 
-  $(T, D)$ settings. \texttt{Default} refers to the full fp16 exponent-bit width 
-  , with spike conversion applied to $k$ and $v$ only in Transformer 
+  $(T, D)$ settings. \texttt{Default} refers to the full FP16 exponent-bit width, with spike conversion applied to $k$ and $v$ only in Transformer 
   blocks.}
   \label{tab:ablation2}
   \resizebox{\textwidth}{!}{
