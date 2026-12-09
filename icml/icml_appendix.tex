@@ -160,10 +160,10 @@ Following established hardware scaling rules, energy consumption scales sub-line
     \item \textbf{Spike--mantissa multiplication}:
     \begin{enumerate}[label=\textit{D=\arabic*}:, leftmargin=*]
         \item Retain mantissa directly; $0\,\text{pJ}$.
-        \item With probability $1/2$ (\texttt{spike=10}): retain directly ($0\,\text{pJ}$); with probability $1/2$ (\texttt{spike=11}): one INT16 addition. Average: $(0+0.06)/2 = 0.03\,\text{pJ}$. Total with sign/exponent: $0.045\,\text{pJ}$.
-        \item With probability $1/4$ (\texttt{spike=100}): $0\,\text{pJ}$; with probability $1/2$ (\texttt{spike=101,110}): one INT14 addition ($\approx0.06\,\text{pJ}$); with probability $1/4$ (\texttt{spike=111}): complement-based subtraction (estimated at $1.5\times$ INT addition). Average: $0.075\,\text{pJ}$.
+        \item With probability $1/2$ (\texttt{spike=10}): retain directly ($0\,\text{pJ}$); with probability $1/2$ (\texttt{spike=11}): one bit-shift and one addition of at most $12$-bit operands (the result is at most $13$ bits), priced as an INT16 addition ($0.03+0.06\,\text{pJ}$). Average: $(0.03+0.06)/2 = 0.045\,\text{pJ}$.
+        \item With probability $1/4$ (\texttt{spike=100}): retain directly ($0\,\text{pJ}$); with probability $1/2$ (\texttt{spike=101,110}): one bit-shift and one $14$-bit addition ($0.03+0.06\,\text{pJ}$; \texttt{spike=110} can be computed as \texttt{011} followed by a left shift); with probability $1/4$ (\texttt{spike=111}, i.e., $8-1$): one unsigned subtraction, priced at $1.5\times$ an integer addition ($0.03+0.09\,\text{pJ}$). Average: $(0.03+0.06)/2 + (0.03+0.09)/4 = 0.075\,\text{pJ}$.
     \end{enumerate}
-    \item \textbf{Rounding}: one rounding operation on the mantissa at the end of each multiplication, $0.03\,\text{pJ}$, overlapped with Cycle 1.
+    \item \textbf{Rounding}: one rounding operation on the mantissa at the end of each multiplication (not required for $D=1$, where the mantissa is retained directly), $0.03\,\text{pJ}$, overlapped with Cycle 1.
 \end{enumerate}
 
 \paragraph{Subsequent-Cycle Energy ($T \geq 2$)}
