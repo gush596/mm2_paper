@@ -65,7 +65,7 @@ F_o = F_{o}|_1 + \sum_{t=2}^{T} F_{o}|_t \gg (\mathrm{Tr}_t - 1).
 
 \section{Energy Consumption Analysis\label{sec:energy}}
 
-The energy savings achieved by ANN-to-SNN conversion stem from two primary sources: (1) replacing floating-point multiplication with lightweight addition operations, and (2) reducing bit-transmission cost between layers through the proposed spike encoding scheme. This section provides a detailed quantitative analysis of both aspects.\added{ The energy figures reported in this paper are analytical estimates derived from the operation-level energy model below, rather than hardware measurements.}
+The energy savings achieved by ANN-to-SNN conversion stem from two primary sources: (1) replacing floating-point multiplication with lightweight addition operations, and (2) reducing bit-transmission cost between layers through the proposed spike encoding scheme. This section provides a detailed quantitative analysis of both aspects. \added{The energy figures reported in this paper are analytical estimates derived from the operation-level energy model below, rather than hardware measurements.}
 
 \subsection{Computational Energy Consumption}
 
@@ -181,7 +181,7 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
 
 \begin{table}[htbp]
     \centering
-    \caption{Total Energy Consumption and Energy Ratio Relative to FP32\added{ and FP16} for Different $(T,\,D)$ Configurations (Unit: pJ)}
+    \caption{Total Energy Consumption and Energy Ratio Relative to FP32 \added{and FP16} for Different $(T,\,D)$ Configurations (Unit: pJ)}
     \label{tab:power_consumption}
     \movednote{(The energy ratio relative to FP16 is merged here from Table~6 of the previous version, and the duplicated energy grid in that table is removed.)}
     \added{\textit{[(The ANN energy baselines are updated to the per-synop MAC energies (multiplication and addition): FP32 $=4.6\,\text{pJ}$, FP16 $=1.5\,\text{pJ}$; each SNN energy value additionally includes one FP16 addition ($0.4\,\text{pJ}$) for the output accumulation; the energy ratios are recomputed accordingly.)]}}
@@ -225,20 +225,21 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
   \begin{table}[htbp]
     \centering
      \caption{ Bit-transmission Cost Between Layers Under Different Exponent Bit Widths and Parameter Configurations}
+     \added{\textit{[(The $T{=}3$ column is corrected to match the bit-accounting formula in the text.)]}}
   \begin{tabular}{ccccc}
  
     \toprule
      \textbf{exp\_dim} & $\boldsymbol{D}$ & $\boldsymbol{T{=}1}$ & $\boldsymbol{T{=}2}$ & $\boldsymbol{T{=}3}$ \\
      \midrule
      \multirow{3}{*}{5} 
-     & 1 & 6  & 9  & 15 \\
-     & 2 & 7  & 11 & 18 \\
-     & 3 & 8  & 13 & 21 \\
+     & 1 & 6  & 9  & 12 \\
+     & 2 & 7  & 11 & 15 \\
+     & 3 & 8  & 13 & 18 \\
      \midrule
      \multirow{3}{*}{4} 
-     & 1 & 5  & 8  & 14 \\
-     & 2 & 6  & 10 & 17 \\
-     & 3 & 7  & 12 & 20 \\
+     & 1 & 5  & 8  & 11 \\
+     & 2 & 6  & 10 & 14 \\
+     & 3 & 7  & 12 & 17 \\
      \midrule
      FP32 (ANN)  & \multicolumn{4}{c}{32} \\
      FP16 or BF16 (ANN)  & \multicolumn{4}{c}{16} \\
@@ -603,11 +604,11 @@ $d{=}3$ & 80.37 & 80.49 & 80.49 & \\
 
 \section{Support for More Formats\label{sec:fp8_int4}}
 
-We emphasize that based on ANN2SNN, this framework can further combine with model quantization strategies, bringing additional benefits in data movement and energy consumption. The two complement each other, making it more friendly for edge AI. For this reason, we explored the efficiency and performance comparison of models under extreme quantization conditions (INT4). Following the energy estimation method for ultra-low bit operations described in~\cite{liu2020birealnet,qin2020binary}, we set the energy consumption of single-bit logic gate operations to 3.75\,fJ and calculated the efficiency of the quantized model under INT4 or FP8 conditions and the conversion model under the PRIME framework (as shown in Table~\ref{tab:fp8_prime},\ref{tab:int4_prime}).
+We emphasize that based on ANN2SNN, this framework can further combine with model quantization strategies, bringing additional benefits in data movement and energy consumption. The two complement each other, making it more friendly for edge AI. For this reason, we explored the efficiency and performance comparison of models under extreme quantization conditions (INT4). Following the energy estimation method for ultra-low bit operations described in~\cite{liu2020birealnet,qin2020binary}, we set the energy consumption of single-bit logic gate operations to 3.75\,fJ and calculated the efficiency of the quantized model under INT4 or FP8 conditions and the conversion model under the PRIME framework (as shown in Tables~\ref{tab:fp8_prime} and~\ref{tab:int4_prime}).
 
 \subsection{FP8 Format}
 
-Table~\ref{tab:fp8_prime} summarizes the energy consumption and bit-transmission cost after PRIME conversion on FP8 operands.Table~\ref{tab:qwen3_fp8_mmlu} reports the MMLU accuracy of Qwen3-0.6B in FP8 format before and after PRIME conversion.
+Table~\ref{tab:fp8_prime} summarizes the energy consumption and bit-transmission cost after PRIME conversion on FP8 operands. Table~\ref{tab:qwen3_fp8_mmlu} reports the MMLU accuracy of Qwen3-0.6B in FP8 format before and after PRIME conversion.
 
 \begin{table*}[htbp]
   \centering
@@ -652,7 +653,7 @@ Table~\ref{tab:fp8_prime} summarizes the energy consumption and bit-transmission
 
 \subsection{INT4 Format}
 
-Table~\ref{tab:int4_prime} summarizes the energy and bit-transmission analysis for INT4 operands.Table~\ref{tab:flatquant_prime_llama2} reports the accuracy of LLaMA2-7B under FlatQuant W4A4 quantization and further PRIME conversion.
+Table~\ref{tab:int4_prime} summarizes the energy and bit-transmission analysis for INT4 operands. Table~\ref{tab:flatquant_prime_llama2} reports the accuracy of LLaMA2-7B under FlatQuant W4A4 quantization and further PRIME conversion.
 
 \begin{table*}[htbp]
   \centering

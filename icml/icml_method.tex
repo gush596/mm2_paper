@@ -128,7 +128,7 @@ A soft reset is then applied as defined in Eq.~\eqref{eqa:reset}. Once the membr
 \added{To further illustrate the dynamics of RMPA, a concrete example is provided here (throughout the example, $\mathbf{m}^\ell$ denotes the evolving potential, i.e., it is set to $\mathbf{V}^\ell$ after each loop).} \movednote{(The example is moved from Appendix B of the previous version to the main text.)}
 \moved{Consider an input $\mathbf{I}^\ell = 1.4$. According to Eq.~\eqref{eqa:thres}, the threshold $\theta^\ell$ is set to $1$ ($2^{p}$, $p=0$). After a spike of $\theta^\ell=1$ is emitted, it leaves $\mathbf{m}^\ell=1.4-1$ as $0.4$ and the index $i$ of RMPA loop as $1$. In the second iteration, $\mathbf{m}^\ell$ is doubled to $0.8$ and $i$ advances to $2$; since $\mathbf{m}^\ell = 0.8 < \theta^\ell=1$, no spike is emitted. In the third iteration, $\mathbf{m}^\ell$ is doubled to $1.6$ and $i$ advances to $3$; since $\mathbf{m}^\ell = 1.6 > \theta^\ell=1$, a spike of $\theta^\ell / 2^{i-1}= 0.25$ is fired and $\mathbf{m}^\ell$ is reset to $1.6 - 1 = 0.6$. At this point, the total encoded value is $1 + 0.25 = 1.25$, with residual membrane potential $\mathbf{m}^\ell = 0.6$. The remaining encoding error is $1.4 - 1.25$, the same as the result of $\mathbf{m}^\ell / 2^{i-1} = 0.6 / 4$, which decays exponentially with increasing iterations.}
 
-Our proposed neurons offer two key advantages: (i) threshold storage is reduced from $2n$ to $1$, with a corresponding reduction in I/O operations; (ii) unlike rate coding, integration coding-based MTNs actively exploit the residual membrane potential to suppress quantization error, which is the fundamental source of the accuracy gain.\added{ The multi-threshold nature thus shifts from threshold storage to spike decoding: the emitted spike sequence carries geometrically decaying amplitudes $\theta^\ell/2^{i-1}$, while only a single threshold is stored and compared.}
+Our proposed neurons offer two key advantages: (i) threshold storage is reduced from $2n$ to $1$, with a corresponding reduction in I/O operations; (ii) unlike rate coding, integration coding-based MTNs actively exploit the residual membrane potential to suppress quantization error, which is the fundamental source of the accuracy gain. \added{The multi-threshold nature thus shifts from threshold storage to spike decoding: the emitted spike sequence carries geometrically decaying amplitudes $\theta^\ell/2^{i-1}$, while only a single threshold is stored and compared.}
 
 \deleted{To further illustrate the dynamics of RMPA, a concrete example is provided in Appendix B.}
 
@@ -219,7 +219,7 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 \added{\varepsilon = \frac{\mathbf{m}_{\text{rest}}}{2^{N_{\mathrm{amp}}}}, \quad \mathbf{m}_{\text{rest}} < \theta \implies \varepsilon < \frac{\theta}{2^{N_{\mathrm{amp}}}}.}
 \]
 \end{movedblock}
-\moved{When the carry mechanism is applied\added{ (a rounding of the emitted spikes, detailed in Appendix~\ref{sec:hw_details})}, the error is further reduced by half:}
+\moved{When the carry mechanism is applied \added{(a rounding of the emitted spikes, detailed in Appendix~\ref{sec:hw_details})}, the error is further reduced by half:}
 \begin{movedblock}
 \[
 \deleted{\varepsilon < \frac{\theta}{2^{n+1}}.}
