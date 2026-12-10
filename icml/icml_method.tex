@@ -251,16 +251,6 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 \movednote{This subsection is greatly simplified compared with the previous version; the detailed implementation, figures, and derivations are moved to Appendix~\ref{sec:hw_details}.}
 
 \deleted{Here we describe how the spike generation process is  bound to the binary representation of FP16 data, eliminating conventional membrane potential computation.}\added{Our method adapts well to binary data storage formats; here we focus on the FP16 version, and support for more formats is given in Appendix~\ref{sec:fp8_int4}, which also makes PRIME orthogonal to quantization algorithms.} The key is that each field of the FP16 format: sign, exponent, and mantissa can be mapped to the threshold and the spike corresponding to Eq.~\eqref{eqa:thres} and ~\eqref{eqa:spike}, enabling a purely read-based spike emission mechanism.
-
-We present an example of parsing the FP16 data of 1.4 in Figure~\ref{fig:spikes2fp16}.
-
-\begin{figure}[ht]
-    \centering
-    \includegraphics[width=1.0\linewidth]{Figs_new/figuers_1.pdf}
-    \caption{Parsing the FP16 representation of 1.4 into spikes with D=T=3. The first inter-timestep emits the implicit 1 concatenated with the leading 2 mantissa bits at threshold $\theta = (-1)^{S} \times 2^{E-15-(D-1)}$; the second uses the LOD to locate the first 1 in the remaining 8 bits, reads D bits from that position as the spike value, and shifts the threshold accordingly. $^{[1]}$ The number of amplifications is not strictly one. It equals the bit-offset of the next leading 1 from the end of the current $D$-bit group.}
-    \label{fig:spikes2fp16}
-\end{figure}
-
 A normalized FP16 floating-point number is represented as:
 \begin{equation}
     x_{\textbf{10}} = (-1)^{S} \times 2^{E-15} \times \left(1 + \sum_{j=1}^{10} M_j \times 2^{-j}\right),
@@ -273,4 +263,13 @@ where $S$ is the 1-bit sign, $E$ is the 5-bit exponent ($0 \leq E \leq 31$), and
 \added{First, by Eq.~\eqref{eqa:thres}, the base threshold is $\theta^\ell = 2^p$ with $p = \max\{p \mid 2^p \leq \mathbf{m}^\ell,\ p \in \mathbb{Z}\}$. The membrane potential is initialized with the magnitude of the FP16 operand of Eq.~\eqref{eqa:fp16}, $\mathbf{m}^\ell = 2^{E-15}\left(1 + \sum_{j=1}^{10} M_j 2^{-j}\right)$, and the mantissa part satisfies $1 \leq 1 + \sum_{j=1}^{10} M_j 2^{-j} < 2$, so $2^{E-15} \leq \mathbf{m}^\ell < 2^{E-14}$, which yields $p = E-15$.}
 \added{Second, we prove $S_i = M_{i-1}$ for the spike sequence of Eq.~\eqref{eqa:spike}. For $i = 1$, since $\mathbf{m}^\ell \geq \theta^\ell$, the implicit leading $1$ of the FP16 representation is emitted as the first spike, $S_1 = 1$. After the soft reset and the doubling of RMPA, the amplified residual becomes $\mathbf{V}^\ell = 2^{E-15}\left(M_1 + \sum_{j=2}^{10} M_j 2^{-(j-1)}\right)$, so for $i = 2$ the spike fires if and only if $M_1 = 1$, yielding $S_2 = M_1$. Ignoring the analogous computations for the remaining $i$, we obtain $S_i = M_{i-1}$ in general.}
 \end{proof}
+
+We present an example of parsing the FP16 data of 1.4 in Figure~\ref{fig:spikes2fp16}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figs_new/figuers_1.pdf}
+    \caption{Parsing the FP16 representation of 1.4 into spikes with D=T=3. The first inter-timestep emits the implicit 1 concatenated with the leading 2 mantissa bits at threshold $\theta = (-1)^{S} \times 2^{E-15-(D-1)}$; the second uses the LOD to locate the first 1 in the remaining 8 bits, reads D bits from that position as the spike value, and shifts the threshold accordingly. $^{[1]}$ The number of amplifications is not strictly one. It equals the bit-offset of the next leading 1 from the end of the current $D$-bit group.}
+    \label{fig:spikes2fp16}
+\end{figure}
 \added{Therefore, PRIME can be applied on neuromorphic chips and can also be efficiently implemented on current mainstream binary hardware. At $T = 2$ and $D = 3$, compared with the ANN, the proposed implementation incurs only 40.6\% of the FP32 bit-transmission cost (81.3\% of FP16) and an estimated 17.2\% of the FP32 ANN energy consumption (52.7\% of the FP16 ANN). The concrete implementation and detailed analysis are given in Appendix~\ref{sec:hw_details} and Appendix~\ref{sec:energy}.}
