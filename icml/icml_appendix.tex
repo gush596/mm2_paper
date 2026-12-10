@@ -102,18 +102,24 @@ The energy savings achieved by ANN-to-SNN conversion stem from two primary sourc
     \centering
     \caption{Energy Consumption of Common Hardware Operations}
     \label{tab:energy_operation}
-    \begin{tabular}{ccc ccc}
+    \begin{tabular}{llr}
         \toprule
-        \multicolumn{2}{c}{\textbf{Integer Operation}}
-        & \multicolumn{2}{c}{\textbf{Floating-Point Operation}}
-        & \multicolumn{2}{c}{\textbf{Memory Access (64-bit)}} \\
-        \cmidrule(lr){1-2} \cmidrule(lr){3-4} \cmidrule(lr){5-6}
-        Operation   & Energy   & Operation    & Energy   & Memory       & Energy        \\
+        \textbf{Category} & \textbf{Operation} & \textbf{Energy} \\
         \midrule
-        8-bit Add   & 0.03\,pJ & 16-bit FAdd  & 0.4\,pJ  & 8\,KB Cache  & 10\,pJ        \\
-        32-bit Add  & 0.1\,pJ  & 32-bit FAdd  & 0.9\,pJ  & 32\,KB Cache & 20\,pJ        \\
-        8-bit Mult  & 0.2\,pJ  & 16-bit FMult & 1.1\,pJ  & 1\,MB Cache  & 100\,pJ       \\
-        32-bit Mult & 3.1\,pJ  & 32-bit FMult & 3.7\,pJ  & DRAM         & 1.3--2.6\,nJ  \\
+        \multirow{4}{*}{Integer} & 8-bit Add   & 0.03\,pJ \\
+                                 & 32-bit Add  & 0.1\,pJ  \\
+                                 & 8-bit Mult  & 0.2\,pJ  \\
+                                 & 32-bit Mult & 3.1\,pJ  \\
+        \midrule
+        \multirow{4}{*}{Floating-Point} & 16-bit FAdd  & 0.4\,pJ  \\
+                                        & 32-bit FAdd  & 0.9\,pJ  \\
+                                        & 16-bit FMult & 1.1\,pJ  \\
+                                        & 32-bit FMult & 3.7\,pJ  \\
+        \midrule
+        \multirow{4}{*}{Memory Access (64-bit)} & 8\,KB Cache  & 10\,pJ       \\
+                                                & 32\,KB Cache & 20\,pJ       \\
+                                                & 1\,MB Cache  & 100\,pJ      \\
+                                                & DRAM         & 1.3--2.6\,nJ \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -250,7 +256,7 @@ The energy requirements for all subsequent cycles ($T>2$) are identical to those
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.6\textwidth]{Figs_new/figuersappendix.pdf}
+  \includegraphics[width=0.9\linewidth]{Figs_new/figuersappendix.pdf}
   \caption{A special case where the input spike equals \texttt{111}}
   \label{fig:111}
 \end{figure}
