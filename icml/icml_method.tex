@@ -252,6 +252,15 @@ T \cdot \mathbf{I} = \theta \cdot N_{\text{spike}} + \mathbf{m}_{\text{rest}},
 
 \deleted{Here we describe how the spike generation process is  bound to the binary representation of FP16 data, eliminating conventional membrane potential computation.}\added{Our method adapts well to binary data storage formats; here we focus on the FP16 version, and support for more formats is given in Appendix~\ref{sec:fp8_int4}, which also makes PRIME orthogonal to quantization algorithms.} The key is that each field of the FP16 format: sign, exponent, and mantissa can be mapped to the threshold and the spike corresponding to Eq.~\eqref{eqa:thres} and ~\eqref{eqa:spike}, enabling a purely read-based spike emission mechanism.
 
+We present an example of parsing the FP16 data of 1.4 in Figure~\ref{fig:spikes2fp16}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figs_new/figuers_1.pdf}
+    \caption{Parsing the FP16 representation of 1.4 into spikes with D=T=3. The first inter-timestep emits the implicit 1 concatenated with the leading 2 mantissa bits at threshold $\theta = (-1)^{S} \times 2^{E-15-(D-1)}$; the second uses the LOD to locate the first 1 in the remaining 8 bits, reads D bits from that position as the spike value, and shifts the threshold accordingly. $^{[1]}$ The number of amplifications is not strictly one. It equals the bit-offset of the next leading 1 from the end of the current $D$-bit group.}
+    \label{fig:spikes2fp16}
+\end{figure}
+
 A normalized FP16 floating-point number is represented as:
 \begin{equation}
     x_{\textbf{10}} = (-1)^{S} \times 2^{E-15} \times \left(1 + \sum_{j=1}^{10} M_j \times 2^{-j}\right),

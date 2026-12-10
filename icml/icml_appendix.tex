@@ -7,15 +7,6 @@
 
 \moved{If the first 1 is found at position $k$ (counting from the most significant bit, $k = 1, 2, \ldots, 10$), the RMPA loop runs $k$ times and the corresponding threshold for the emitted spike is $\theta_k = (-1)^{S} \times 2^{E-15-k}.$ That is, position $k$ directly encodes the scaling factor $2^{-k}$ relative to the initial threshold, without any explicit computation. After the spike is emitted, the bit at position $k$ is cleared, and the LOD is applied to the updated mantissa in the next cycle to find the next 1. This process repeats until all cycles are exhausted or the mantissa becomes zero.}
 
-\moved{We present an example of parsing the FP16 data of 1.4 in Figure~\ref{fig:spikes2fp16}.}
-
-\begin{figure}[ht]
-    \centering
-    \includegraphics[width=1.0\linewidth]{Figs_new/figuers_1.pdf}
-    \caption{Parsing the FP16 representation of 1.4 into spikes with D=T=3. The first inter-timestep emits the implicit 1 concatenated with the leading 2 mantissa bits at threshold $\theta = (-1)^{S} \times 2^{E-15-(D-1)}$; the second uses the LOD to locate the first 1 in the remaining 8 bits, reads D bits from that position as the spike value, and shifts the threshold accordingly. $^{[1]}$ The number of amplifications is not strictly one. It equals the bit-offset of the next leading 1 from the end of the current $D$-bit group.}
-    \label{fig:spikes2fp16}
-\end{figure}
-
 \moved{We refer to $D$ as the intra-timestep spike dimension, which controls how many bits are emitted within a single timestep, and $T$ as the number of inter-timesteps, which controls how many successive timesteps are used to encode a given value. In the basic case ($D=1$), each timestep emits a 1-bit spike indicating whether the threshold is met. This paradigm further supports multi-bit spike emission by reading $D$ consecutive bits at a time, rather than a single bit. When $D > 1$, each spike is a $D$-bit unsigned integer ranging from 0 to $2^D - 1$, representing 0 to $2^D - 1$ times the corresponding threshold. For example, when $D=2$, 2 bits are read per timestep, encoding spike values in $\{0, 1, 2, 3\}$; when $D=3$, 3 bits are read, encoding values in $\{0, 1, \ldots, 7\}$. In the last timestep, an additional bit (i.e., the (D+1)-th bit) is read beyond the D-bit spike. This extra bit is then added to the D-bit spike value, treated as an unsigned integer, to perform a carry operation, which is equivalent to a round-half-up operation, and further improves encoding accuracy without introducing a separate rounding stage.}
 
 \moved{At the hardware level, this intra-timestep expansion only requires widening the read window from 1 bit to $D$ bits; the LOD-based position finding and threshold determination remain unchanged. This multi-bit emission significantly increases the information density per timestep and is difficult to achieve in traditional ANN-to-SNN conversion algorithms, where each timestep is inherently limited to a binary fire-or-not decision.}
